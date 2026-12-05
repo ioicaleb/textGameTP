@@ -8,7 +8,7 @@ namespace TPGame.Models
         public string Description = "";
 
         /// <summary>
-        /// Displays text indictating usable item, if there are any
+        /// Displays text indicating usable item, if there are any
         /// </summary>
         public virtual void UseInteractable() => DialogueHandler.PrintLine($"There's nothing useful you can do with the {Name}.");
 

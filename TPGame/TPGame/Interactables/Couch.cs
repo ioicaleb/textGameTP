@@ -8,7 +8,7 @@ namespace TPGame.Interactables
         public Couch()
         {
             Name = "couch";
-            Description = "A comfortable couch that is a lovely forest green color. The couch remains the centerpiece of your living room design aesthetic," +
+            Description = "A comfortable couch that is a lovely forest green color. The couch remains the centerpiece of your living room design aesthetic, " +
                 "but more importantly, the cushions pull out. A good cleaning seems to be in order.";
         }
 

@@ -19,7 +19,7 @@ namespace TPGame.Models
         public bool BossDefeated { get; set; } = false;
 
         /// <summary>
-        /// Gets a random number and checks it agains the current locations encounter chance
+        /// Gets a random number and checks it against the current locations encounter chance
         /// If the result is higher than 0.3, an encounter occurs
         /// </summary>
         public virtual bool RollEncounter() => (EncounterChance * new Random().NextDouble()) > 0.3;

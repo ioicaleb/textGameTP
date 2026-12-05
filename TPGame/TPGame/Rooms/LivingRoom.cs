@@ -8,7 +8,7 @@ namespace TPGame.Rooms
         {
             Name = "Living Room";
             EncounterChance = 0.6;
-            Description = "The COUCH in your living room looks like lolipops have been jumping on it. The television has been knocked off of the entertainment stand. Your mail is scattered all across your coffee table, which is suspiciously missing your remotes.";
+            Description = "The COUCH in your living room looks like lollipops have been jumping on it. The television has been knocked off of the entertainment stand. Your mail is scattered all across your coffee table, which is suspiciously missing your remotes.";
             GetItems = ["key", "mints"];
             Interactables = ["light switch", "couch"];
             Image = @"

@@ -25,7 +25,7 @@ namespace TPGame.Items
             }
             else if (InputHandler.Map.CurrentLocation.Name == "Hidden Room")
             {
-                message = "You unstrap your trusty shovel. With a barbaric shout, you wallop the king, bashing layer after layer from it's shell. You smash until the wooden handle on your shovel cracks and splinters in two. " + InputHandler.Character.AttackKing(25);
+                message = "You unstrap your trusty shovel. With a barbaric shout, you wallop the king, bashing layer after layer from its shell. You smash until the wooden handle on your shovel cracks and splinters in two. " + InputHandler.Character.AttackKing(25);
                 Collections.HideUsedItem(Name);
             }
             else

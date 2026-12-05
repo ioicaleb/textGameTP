@@ -10,7 +10,7 @@ namespace TPGame.Items
         public Ladder()
         {
             Name = "ladder";
-            Description = "The lolipop sticks surprisingly support your weight without any sign of breaking. You even fashioned convenient places to put your hands.";
+            Description = "The lollipop sticks surprisingly support your weight without any sign of breaking. You even fashioned convenient places to put your hands.";
         }
 
         public override void UseItem()
@@ -24,7 +24,7 @@ namespace TPGame.Items
             }
             else 
             {
-                base.UseItem("As impressed as you are by your craftmanship, you decide not to tempt fate and leave the ladder in place.");
+                base.UseItem("As impressed as you are by your craftsmanship, you decide not to tempt fate and leave the ladder in place.");
             }
         }
 

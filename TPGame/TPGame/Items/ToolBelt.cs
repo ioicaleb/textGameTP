@@ -9,12 +9,12 @@ namespace TPGame.Items
         public ToolBelt()
         {
             Name = "tool belt";
-            Description = "A modified utilty belt prepared to hold any items you find that seem useful, no matter how impratically sized.";
+            Description = "A modified utility belt prepared to hold any items you find that seem useful, no matter how impractically sized.";
         }
 
         public override void GetItem()
         {
-            DialogueHandler.PrintLine("You strap your tool belt around your waist and adjust the size to acccount for your recent weight loss.");
+            DialogueHandler.PrintLine("You strap your tool belt around your waist and adjust the size to account for your recent weight loss.");
             DialogueHandler.AddPause(200);
             DialogueHandler.PrintLine("You look great.");
             DialogueHandler.AddPause(100);

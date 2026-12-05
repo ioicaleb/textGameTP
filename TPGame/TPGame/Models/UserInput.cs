@@ -17,7 +17,7 @@ namespace TPGame.Models
         }
 
         /// <summary>
-        /// Prompts the user for action, breaks down space seperated input
+        /// Prompts the user for action, breaks down space separated input
         /// First word = Command
         /// Second word = Target
         /// </summary>
@@ -42,7 +42,7 @@ namespace TPGame.Models
         }
 
         /// <summary>
-        /// Displays message and prompts user for yes or no repsonse
+        /// Displays message and prompts user for yes or no response
         /// </summary>
         /// <param name="message"></param>
         /// <returns></returns>

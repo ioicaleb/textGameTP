@@ -16,7 +16,7 @@ namespace TPGame.Models
         private int SugarLevel; //if sugar level = 100, player crashes
         private int Experience;
         private int Licks;
-        private double CriticalThreshhold = 0.95;
+        private double CriticalThreshold = 0.95;
 
         /// <summary>
         ///Rolls for critical and applies damage to enemy and increases player sugar level 
@@ -24,7 +24,7 @@ namespace TPGame.Models
         public int RollDamage()
         {
             int criticalDamage = 0;
-            if (new Random().NextDouble() > CriticalThreshhold) //Deals critical damage
+            if (new Random().NextDouble() > CriticalThreshold) //Deals critical damage
             {
                 criticalDamage = (int)(
                     (Collections.VerifyInventory("dentures") ? 20 : 10)
@@ -46,10 +46,10 @@ namespace TPGame.Models
             DialogueHandler.PrintLine($"Your sugar level is at {SugarLevel}%");
             if (SugarLevel > 50)
             {
-                DialogueHandler.PrintLine("Careful! If you're sugar level gets to 100, you'll crash! Try drinking some water.");
+                DialogueHandler.PrintLine("Careful! If your sugar level gets to 100, you'll crash! Try drinking some water.");
             }
             Experience++;
-            DialogueHandler.PrintLine($"You now have {Experience} lolipop stick" + (Experience > 1 ? "s" : "") + "!");
+            DialogueHandler.PrintLine($"You now have {Experience} lollipop stick" + (Experience > 1 ? "s" : "") + "!");
         }
 
         public int GetLicks() => Licks;
@@ -58,7 +58,7 @@ namespace TPGame.Models
         public void IncrementSugar() => SugarLevel++;
         public void IncrementLicks() => Licks++;
         public void SetSugar(int change) => SugarLevel = change;
-        public void SetCrit(double crit) => CriticalThreshhold = crit;
+        public void SetCrit(double crit) => CriticalThreshold = crit;
         public int RemoveSticks() => Experience -= 10;
     }
 }

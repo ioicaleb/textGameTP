@@ -65,7 +65,7 @@ namespace TPGame.Dictionaries
                         DialogueHandler.PrintLine("You need something to help you stave off the sugar shakes.\nThere's some water in a few places, but it would be a lot better if you had something with which to drink.\nMaybe in the KITCHEN.");
                         break;
                     case 2: //key in living room
-                        DialogueHandler.PrintLine("The GARAGE door is locked. As silly as it seemed at the time, it has it's own lock and special KEY. You never remember to put it on the hook when you're done with it.\nMaybe it fell out of your pockets when you were sitting around in the LIVING ROOM.");
+                        DialogueHandler.PrintLine("The GARAGE door is locked. As silly as it seemed at the time, it has its own lock and special KEY. You never remember to put it on the hook when you're done with it.\nMaybe it fell out of your pockets when you were sitting around in the LIVING ROOM.");
                         break;
                     case 3: //knife in kitchen
                         if (((Garage)Collections.VerifyRoom("Garage")).Locked)
@@ -74,7 +74,7 @@ namespace TPGame.Dictionaries
                         }
                         else
                         {
-                            DialogueHandler.PrintLine("The GARAGE craft bench has almost everything you need to build a LADDER to the ATTIC. The only thing missing is 10 LOLIPOP STICKS and something to cut them to the right shape.\nLast you remember, you were cutting open packages in the KITCHEN. Seems like a good place to start.");
+                            DialogueHandler.PrintLine("The GARAGE craft bench has almost everything you need to build a LADDER to the ATTIC. The only thing missing is 10 LOLLIPOP STICKS and something to cut them to the right shape.\nLast you remember, you were cutting open packages in the KITCHEN. Seems like a good place to start.");
                         }
                         break;
                     case 4: //ladder in garage
@@ -84,7 +84,7 @@ namespace TPGame.Dictionaries
                         }
                         else if (InputHandler.Character.Player.GetSticks() < 10)
                         {
-                            DialogueHandler.PrintLine("You need " + (10 - InputHandler.Character.Player.GetSticks()) + " more sticks. The PANTRY is full of lolipops. Go start some trouble there for some extra sticks.");
+                            DialogueHandler.PrintLine("You need " + (10 - InputHandler.Character.Player.GetSticks()) + " more sticks. The PANTRY is full of lollipops. Go start some trouble there for some extra sticks.");
                         }
                         else
                         {
@@ -153,7 +153,7 @@ namespace TPGame.Dictionaries
                         }
                         else
                         {
-                            DialogueHandler.PrintLine("You have everything you need. The lolipops' base must be nearby.\nMaybe a breath of fresh air will help you think clearly.");
+                            DialogueHandler.PrintLine("You have everything you need. The lollipops' base must be nearby.\nMaybe a breath of fresh air will help you think clearly.");
                         }
                         break;
                 }

@@ -7,7 +7,7 @@ namespace TPGame.Interactables
         public Towel()
         {
             Name = "towel";
-            Description = "A solid blue towel that has slightly faded from being washed too many times. You still remember the day you bought it. Though it's color is fading, the feel still can't be beat.";
+            Description = "A solid blue towel that has slightly faded from being washed too many times. You still remember the day you bought it. Though its color is fading, the feel still can't be beat.";
         }
 
         private bool Used = false;
@@ -19,7 +19,7 @@ namespace TPGame.Interactables
             {
                 message = "You use the towel to wipe off your accumulated sweat. It's been rough going and taking a break to towel off has reinvigorated you.";
                 Used = true;
-                Description += "The towel is slightly damp from your sweat.";
+                Description += " The towel is slightly damp from your sweat.";
             }
             else
             {

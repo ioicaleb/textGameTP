@@ -79,7 +79,7 @@ namespace TPGame.Handlers
                 }
             }
             DialogueHandler.PrintLine("Now that you have your TOOL BELT, you can use it at any time. While each item has its own special use, your TOOL BELT can be USEd to look at what items you have collected. The command is the same as the GET command but with USE instead of GET.\n" +
-                "I won't make you do this one but keep it in mind. Sometimes, you will need to USE and item from you TOOL BELT to advance.\nKeep an eye on your sugar level and go get those lolipops! If one jumps out in front of you, you can fight it by licking it, but your sugar level will increase each time you attack. Alternatively, you can run by using MOVE and going somewhere else.\nThat's all!\n\nGOOD LUCK!");
+                "I won't make you do this one but keep it in mind. Sometimes, you will need to USE an item from your TOOL BELT to advance.\nKeep an eye on your sugar level and go get those lollipops! If one jumps out in front of you, you can fight it by licking it, but your sugar level will increase each time you attack. Alternatively, you can run by using MOVE and going somewhere else.\nThat's all!\n\nGOOD LUCK!");
             DialogueHandler.Print("Press any key to start the game!");
             DialogueHandler.AddPause(200);
             Console.ReadKey();

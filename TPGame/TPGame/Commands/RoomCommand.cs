@@ -34,7 +34,7 @@ namespace TPGame.Commands
         }
 
         /// <summary>
-        /// Changes the current location and didsplays room information
+        /// Changes the current location and displays room information
         /// </summary>
         /// <param name="place"></param>
         public bool ChangeRoom(string target)
@@ -84,7 +84,7 @@ namespace TPGame.Commands
                 }
                 if (CurrentLocation.Interactables.Count < 1)
                 {
-                    DialogueHandler.PrintLine("There's nothing you can interact with here. Try using you TOOL BELT to see if there is an item you can USE here.");
+                    DialogueHandler.PrintLine("There's nothing you can interact with here. Try using your TOOL BELT to see if there is an item you can USE here.");
                 }
             }
         }

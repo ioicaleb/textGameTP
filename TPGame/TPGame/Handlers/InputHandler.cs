@@ -65,7 +65,7 @@ namespace TPGame.Handlers
                     DialogueHandler.PrintLine($"Your sugar level is currently {Character.Player.GetSugar()}%");
                     break;
 #if DEBUG
-                case "gimmee":
+                case "gimme":
                     Cheat.PlayGameForMe();
                     break;
 #endif

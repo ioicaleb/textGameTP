@@ -16,7 +16,7 @@ namespace TPGame.Interactables
             string message;
             if (!Collections.VerifyInventory("guard"))
             {
-                message = "You open the draw to discover a familiar case. It's your mouth GUARD that you left behind when this nightstand used to be in your room. It should still fit your mouth.";
+                message = "You open the drawer to discover a familiar case. It's your mouth GUARD that you left behind when this nightstand used to be in your room. It should still fit your mouth.";
             }
             else 
             {

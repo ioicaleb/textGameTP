@@ -8,7 +8,7 @@ namespace TPGame.Models
         public string Description;
         public bool Hide = false;
 
-        // <summary>
+        /// <summary>
         /// Displays generic get text if not overwritten
         /// </summary>
         public virtual void GetItem() => DialogueHandler.PrintLine($"You strap the {Name} to your tool belt.");

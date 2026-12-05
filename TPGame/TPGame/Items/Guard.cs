@@ -13,7 +13,7 @@ namespace TPGame.Items
 
         public override void GetItem()
         {
-            base.GetItem("You open the case and remove the mouth guard. It looks clean enough, and, without any water to rinse it, you don't have any other options. You pop it into your mouth and smile aggresively, excited to take on more lolipops.");
+            base.GetItem("You open the case and remove the mouth guard. It looks clean enough, and, without any water to rinse it, you don't have any other options. You pop it into your mouth and smile aggressively, excited to take on more lollipops.");
         }
 
         public override void UseItem()

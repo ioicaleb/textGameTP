@@ -1,0 +1,9 @@
+# Store text files with LF in the repo; check them out with each OS's native line endings.
+* text=auto
+
+# Visual Studio solution files must stay CRLF.
+*.sln text eol=crlf
+
+# Binary files
+*.exe binary
+*.ico binary

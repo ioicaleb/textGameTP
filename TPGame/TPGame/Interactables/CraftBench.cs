@@ -26,11 +26,11 @@ namespace TPGame.Interactables
                 {
                     DialogueHandler.PrintLine("You can build a LADDER to reach the ATTIC. Except, you don't seem to have anything you could use to build it with...");
                     DialogueHandler.AddPause(200);
-                    DialogueHandler.PrintLine("The LOLIPOP STICKS! They would be perfect! You need at least 10 though. That means you need " + (10 - InputHandler.Character.Player.GetSticks()) + " more sticks.");
+                    DialogueHandler.PrintLine("The LOLLIPOP STICKS! They would be perfect! You need at least 10 though. That means you need " + (10 - InputHandler.Character.Player.GetSticks()) + " more sticks.");
                 }
                 else
                 {
-                    DialogueHandler.PrintLine("You can build a LADDER to reach the ATTIC. You believe that the lolipop sticks can handle your weight with some modifications.");
+                    DialogueHandler.PrintLine("You can build a LADDER to reach the ATTIC. You believe that the lollipop sticks can handle your weight with some modifications.");
                     if (Collections.VerifyInventory("knife"))
                     {
                         DialogueHandler.PrintLine("Luckily, you have your utility KNIFE that you can USE to modify the sticks.");

@@ -35,9 +35,9 @@ namespace TPGame.Items
                 }
                 else
                 {
-                    DialogueHandler.PrintLine("You pull out the mints to hear them chuckling maniacly. It all makes sense now.");
+                    DialogueHandler.PrintLine("You pull out the mints to hear them chuckling maniacally. It all makes sense now.");
                     DialogueHandler.AddPause(200);
-                    DialogueHandler.PrintLine("The lolipops coming to life.");
+                    DialogueHandler.PrintLine("The lollipops coming to life.");
                     DialogueHandler.AddPause(200);
                     DialogueHandler.PrintLine("Your stuff being scattered everywhere.");
                     DialogueHandler.AddPause(200);
@@ -45,7 +45,7 @@ namespace TPGame.Items
                     DialogueHandler.AddPause(200);
                     DialogueHandler.PrintLine("It was the mints.");
                     DialogueHandler.AddPause(200);
-                    DialogueHandler.PrintLine("They've been trapped in those cushions for too long, neglected and refreshing. They've designed this whole lolipop assault to eliminate their enemies and lead you to find them.");
+                    DialogueHandler.PrintLine("They've been trapped in those cushions for too long, neglected and refreshing. They've designed this whole lollipop assault to eliminate their enemies and lead you to find them.");
                     DialogueHandler.AddPause(200);
                     DialogueHandler.PrintLine("\"You should USE the BUTTON,\" they tell you. \"Then, we will be free to carry out the final phase of our plan!\"\nThe mints take turns explaining their scheme, but you can barely understand it between the other mints' crazed laughter.\nYou can push the button and admit your defeat at the hands of these mints...");
                     DialogueHandler.AddPause(400);
@@ -55,7 +55,7 @@ namespace TPGame.Items
             }
             else
             {
-                message = "You think about popping one or two of these bad boys into the old car crusher but can't help but wonder if that long hair is yours. It's not the same color as yours. Is it even human? What else with hair that long has been sitting on your couch? Better to just say no to these mints. Maybe once you've defeated the lolipops, you can have one as a celebratory snack.";
+                message = "You think about popping one or two of these bad boys into the old car crusher but can't help but wonder if that long hair is yours. It's not the same color as yours. Is it even human? What else with hair that long has been sitting on your couch? Better to just say no to these mints. Maybe once you've defeated the lollipops, you can have one as a celebratory snack.";
             }
             base.UseItem(message);
         }

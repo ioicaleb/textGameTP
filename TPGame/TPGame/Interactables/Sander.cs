@@ -9,12 +9,12 @@ namespace TPGame.Interactables
         public Sander() 
         {
             Name = "sander";
-            Description = "A belt sander that looks like it could do some real damage. If the cord wasn't so short, you might be able to really put the hurt on some lolipops.";
+            Description = "A belt sander that looks like it could do some real damage. If the cord wasn't so short, you might be able to really put the hurt on some lollipops.";
         }
 
         public override void UseInteractable()
         {
-            if (InputHandler.Character.Lolipop.Name == "Bishop" && InputHandler.Character.Lolipop.Health > 0)
+            if (InputHandler.Character.Lollipop.Name == "Bishop" && InputHandler.Character.Lollipop.Health > 0)
             {
                 InputHandler.Character.AttackBoss("You grab the sander and grind the bishop down to a thin shell. One more lick ought to reach the core.");
             }

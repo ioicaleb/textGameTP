@@ -8,7 +8,7 @@ namespace TPGame.Handlers
         private static bool GameOver = false;
 
         /// <summary>
-        /// Displays the title, displays opnening monologue, prompts user for tutorial, and handles main gameplay loop
+        /// Displays the title, displays opening monologue, prompts user for tutorial, and handles main gameplay loop
         /// </summary>
         public static void StartGame()
         {

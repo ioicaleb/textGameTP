@@ -11,7 +11,7 @@ namespace TPGame.Interactables
                 case "Master Bedroom":
                     Name = "master bed";
                     Description = "A cozy king-sized bed. You like your mattress firm and your pillows soft.\n" +
-                        "When you're done battling lolipops, you should probably change the sheets. Clean, fresh sheets would be a nice way to celebrate.";
+                        "When you're done battling lollipops, you should probably change the sheets. Clean, fresh sheets would be a nice way to celebrate.";
                     break;
                 case "Guest Bedroom":
                     Name = "guest bed";
@@ -34,7 +34,7 @@ namespace TPGame.Interactables
             }
             else
             {
-                message = "Embarassed at the sight of the unmade bed, you quickly tidy the sheets and covers. The pillows are placed meticulously, though you're not quite happy with the layout.";
+                message = "Embarrassed at the sight of the unmade bed, you quickly tidy the sheets and covers. The pillows are placed meticulously, though you're not quite happy with the layout.";
                 Made = true;
             }
             base.UseInteractable(message);

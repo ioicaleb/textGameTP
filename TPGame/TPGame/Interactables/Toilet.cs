@@ -10,7 +10,7 @@ namespace TPGame.Interactables
         public Toilet() 
         {
             Name = "toilet";
-            Description = "A small white toilet. You've been thinking about getting a bidet for it but haven't taken the plunge on yet." +
+            Description = "A small white toilet. You've been thinking about getting a bidet for it but haven't taken the plunge yet." +
                 (WaterLevel > 0 ? "\nThe bowl has some water in it." : "");
         }
 
