@@ -17,3 +17,6 @@ obj/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Release binaries go on GitHub Releases, not in the repo
+*.exe
