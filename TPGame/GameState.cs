@@ -1,18 +1,16 @@
-﻿using System;
+using TPGame.Handlers;
 using TPGame.Models;
+using System;
 
-namespace TPGame.Handlers
+namespace TPGame
 {
-    public static class CommandHandler
+    public class GameState
     {
-        private static bool GameOver = false;
-
         /// <summary>
         /// Displays the title, displays opening monologue, prompts user for tutorial, and handles main gameplay loop
         /// </summary>
-        public static void StartGame()
+        public void StartGame()
         {
-            GameOver = false;
             Enum defaultCBG = Console.BackgroundColor;
             Enum defaultCFG = Console.ForegroundColor;
 #if RELEASE
@@ -48,7 +46,7 @@ namespace TPGame.Handlers
         /// Display win game text and end game
         /// Returns player to start screen
         /// </summary>
-        public static void WinGame()
+        public void WinGame()
         {
             GameOver = true;
             DialogueHandler.PrintLine($"Congratulations! You have answered the age old question! It took {InputHandler.Character.Player.GetLicks()} licks to get to the center of yourself.");
@@ -63,7 +61,7 @@ namespace TPGame.Handlers
         /// Display fail condition text and end game
         /// Returns player to start screen
         /// </summary>
-        public static void LoseGame()
+        public void LoseGame()
         {
             GameOver = true;
             DialogueHandler.PrintLine("Your head aches.");
@@ -81,7 +79,7 @@ namespace TPGame.Handlers
         /// <summary>
         /// Ends the game prematurely
         /// </summary>
-        public static void QuitGame()
+        public void QuitGame()
         {
             DialogueHandler.Print("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: ");
             string quit = Console.ReadLine();
@@ -90,6 +88,6 @@ namespace TPGame.Handlers
                 DialogueHandler.PrintLine("Bye! Thanks for playing!");
                 GameOver = true;
             }
-        }
+        }            
     }
 }

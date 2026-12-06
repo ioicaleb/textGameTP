@@ -1,13 +1,13 @@
 ﻿using TPGame.Handlers;
 
-namespace TP
+namespace TPGame
 {
     public class Start
     {
         public static void Main()
         {
-            //Main gameplay method
-           CommandHandler.StartGame();
+            GameState GameState = new();
+            GameState.StartGame();
         }
     }
 }

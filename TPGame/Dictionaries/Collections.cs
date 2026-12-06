@@ -5,6 +5,7 @@ using TPGame.Rooms;
 using TPGame.Models;
 using System;
 using TPGame.Handlers;
+using System.Linq;
 
 namespace TPGame.Dictionaries
 {
@@ -104,7 +105,7 @@ namespace TPGame.Dictionaries
         public static Item CheckInventory(string itemName)
         {
             Item item = VerifyItem(itemName);
-            if (Inventory.Contains(item))
+            if (Inventory.Any(i => i == item))
             {
                 return item;
             }
