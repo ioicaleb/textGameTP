@@ -20,8 +20,6 @@ Thumbs.db
 
 # Release binaries go on GitHub Releases, not in the repo
 *.exe
-*.csproj
-*.sln
-*.pubxml
-MSTestSettings.cs
+
+TestResults/
 Debugging/

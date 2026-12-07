@@ -60,12 +60,12 @@ namespace TPGame.Handlers
         /// </summary>
         public static void WinGame()
         {
-            GameState.Current.GameOver = true;
             DialogueHandler.PrintLine($"Congratulations! You have answered the age old question! It took {GameState.Current.Player.GetLicks()} licks to get to the center of yourself.");
             DialogueHandler.PrintLine("Thanks for playing! To quit out of the game, press enter.");
-            Console.Read();
+            Console.ReadLine();
             DialogueHandler.PrintLine("Bye! Have a good one!");
             DialogueHandler.AddPause(600);
+            GameState.Current.GameOver = true;
             Console.Clear();
         }
 
@@ -75,7 +75,6 @@ namespace TPGame.Handlers
         /// </summary>
         public static void LoseGame()
         {
-            GameState.Current.GameOver = true;
             DialogueHandler.PrintLine("Your head aches.");
             DialogueHandler.AddPause(300);
             DialogueHandler.PrintLine("Your vision blurs.");
@@ -86,6 +85,9 @@ namespace TPGame.Handlers
             DialogueHandler.PrintLine("You can't go on. You'll have to start over and try again.");
             DialogueHandler.AddPause(300);
             DialogueHandler.PrintLine("Sorry, but your game is over. Press Enter to quit.");
+            Console.ReadLine();
+            DialogueHandler.PrintLine("Bye! Thanks for playing!");
+            GameState.Current.GameOver = true;
         }
 
         /// <summary>
