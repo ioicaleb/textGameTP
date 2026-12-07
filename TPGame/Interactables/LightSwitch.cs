@@ -18,16 +18,14 @@ namespace TPGame.Interactables
         {
             if (On)
             {
-                Console.BackgroundColor = ConsoleColor.Black;
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.Clear();
+                GameState.IO.SetTheme(IO.Theme.Dark);
+                GameState.IO.Clear();
                 On = false;
             }
             else
             {
-                Console.ForegroundColor = ConsoleColor.Black;
-                Console.BackgroundColor = ConsoleColor.White;
-                Console.Clear();
+                GameState.IO.SetTheme(IO.Theme.Light);
+                GameState.IO.Clear();
                 On = true;
             }
             base.UseInteractable($"*Click* You flick the lights " + (On ? "on" : "off") + ".");

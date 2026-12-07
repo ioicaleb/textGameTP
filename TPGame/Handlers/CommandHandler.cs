@@ -12,14 +12,14 @@ namespace TPGame.Handlers
         /// </summary>
         public static void StartGame()
         {
-            Enum defaultCBG = Console.BackgroundColor;
-            Enum defaultCFG = Console.ForegroundColor;
             GameState.NewGame();
+            GameState.IO.SetTheme(IO.Theme.Normal);
 #if RELEASE
             DialogueHandler.Title();
             DialogueHandler.OpeningMonologue();
-            Console.ReadKey();
-            Console.Clear();
+            GameState.IO.ReadKey();
+            GameState.IO.Clear();
+            GameState.IO.SetTheme(IO.Theme.Normal);
 #endif
             try
             {
@@ -31,9 +31,9 @@ namespace TPGame.Handlers
                 {
                     DialogueHandler.PrintLine("I understand. Let's just drop you right into it.");
                     DialogueHandler.AddPause(600);
-                    Console.Clear();
+                    GameState.IO.Clear();
                     DialogueHandler.PrintLine("You hop out of your bed. You're in your master bedroom.");
-                    Console.WriteLine();
+                    GameState.IO.Write();
                 }
 
                 while (!GameState.Current.GameOver)
@@ -49,9 +49,7 @@ namespace TPGame.Handlers
                 DialogueHandler.PrintLine("No more input. Thanks for playing!");
                 GameState.Current.GameOver = true;
             }
-
-            Console.BackgroundColor = (ConsoleColor)defaultCBG;
-            Console.ForegroundColor = (ConsoleColor)defaultCFG;
+            GameState.IO.SetTheme(IO.Theme.Normal);
         }
 
         /// <summary>
@@ -62,11 +60,11 @@ namespace TPGame.Handlers
         {
             DialogueHandler.PrintLine($"Congratulations! You have answered the age old question! It took {GameState.Current.Player.GetLicks()} licks to get to the center of yourself.");
             DialogueHandler.PrintLine("Thanks for playing! To quit out of the game, press enter.");
-            Console.ReadLine();
+            GameState.IO.ReadLine();
             DialogueHandler.PrintLine("Bye! Have a good one!");
             DialogueHandler.AddPause(600);
             GameState.Current.GameOver = true;
-            Console.Clear();
+            GameState.IO.Clear();
         }
 
         /// <summary>
@@ -85,7 +83,7 @@ namespace TPGame.Handlers
             DialogueHandler.PrintLine("You can't go on. You'll have to start over and try again.");
             DialogueHandler.AddPause(300);
             DialogueHandler.PrintLine("Sorry, but your game is over. Press Enter to quit.");
-            Console.ReadLine();
+            GameState.IO.ReadLine();
             DialogueHandler.PrintLine("Bye! Thanks for playing!");
             GameState.Current.GameOver = true;
         }

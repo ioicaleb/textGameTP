@@ -23,8 +23,8 @@ namespace Tests
             Room basement = CollectionsHandler.CheckRoom("Basement");
 
             //Assert
-            Assert.IsTrue(basement.UsableItems.Contains(Names.CampingLantern));
-            Assert.IsTrue(basement.UsableItems.Contains(Names.WaterBottle));
+            Assert.Contains(Names.CampingLantern, basement.UsableItems);
+            Assert.Contains(Names.WaterBottle, basement.UsableItems);
         }
 
         [TestMethod]

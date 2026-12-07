@@ -82,8 +82,8 @@ namespace TPGame.Handlers
                 "I won't make you do this one but keep it in mind. Sometimes, you will need to USE an item from your TOOL BELT to advance.\nKeep an eye on your sugar level and go get those lollipops! If one jumps out in front of you, you can fight it by licking it, but your sugar level will increase each time you attack. Alternatively, you can run by using MOVE and going somewhere else.\nThat's all!\n\nGOOD LUCK!");
             DialogueHandler.Print("Press any key to start the game!");
             DialogueHandler.AddPause(200);
-            Console.ReadKey();
-            Console.Clear();
+            GameState.IO.ReadKey();
+            GameState.IO.Clear();
             ResetRoomAfterTutorial();
         }
 

@@ -59,18 +59,18 @@ namespace TPGame.Models
 
         /// <summary>
         /// Reads one line of input, asking again with retryMessage until something other than blank space is typed.
-        /// Console.ReadLine() returns null only when the input has ended (Ctrl+D, or a script or test ran out of lines).
+        /// ReadLine() returns null only when the input has ended (Ctrl+D, or a script or test ran out of lines).
         /// Nothing more can ever be typed then, so asking again would loop forever: throw instead, and let StartGame end the game.
         /// </summary>
         /// <param name="retryMessage">shown when the player enters nothing</param>
         /// <returns>the trimmed input</returns>
         private static string ReadRequired(string retryMessage)
         {
-            string input = Console.ReadLine();
+            string input = GameState.IO.ReadLine();
             while (input != null && input.Trim() == "")
             {
                 DialogueHandler.Print(retryMessage);
-                input = Console.ReadLine();
+                input = GameState.IO.ReadLine();
             }
             if (input == null)
             {

@@ -28,20 +28,20 @@ namespace TPGame.Handlers
             delay = SkipDelays ? 0 : delay;
             foreach (char c in text)
             {
-                Console.Write(c);
-                System.Threading.Thread.Sleep(delay);
+                GameState.IO.Write(c);
+                GameState.IO.Pause(delay);
             }
-            Console.WriteLine();
+            GameState.IO.Write();
         }
 
         public static void PrintCentered(string text)
         {
-            string image = String.Format("{0," + ((Console.WindowWidth / 2) + (text.Length / 2)) + "}", text);
+            string image = String.Format("{0," + ((GameState.IO.Width / 2) + (text.Length / 2)) + "}", text);
             foreach (char c in image)
             {
-                Console.Write(c);
+                GameState.IO.Write(c);
             }
-            Console.WriteLine();
+            GameState.IO.Write();
         }
 
         /// <summary>
@@ -54,8 +54,8 @@ namespace TPGame.Handlers
             delay = SkipDelays ? 0 : delay;
             foreach (char c in text)
             {
-                Console.Write(c);
-                System.Threading.Thread.Sleep(delay);
+                GameState.IO.Write(c);
+                GameState.IO.Pause(delay);
             }
         }
 
@@ -66,7 +66,7 @@ namespace TPGame.Handlers
         public static void AddPause(int delay = 100)
         {
             delay = SkipDelays ? 0 : delay;
-            System.Threading.Thread.Sleep(delay);
+            GameState.IO.Pause(delay);
         }
 
         /// <summary>
@@ -99,13 +99,10 @@ namespace TPGame.Handlers
 
 ";
 
-            Console.BackgroundColor = ConsoleColor.Yellow;
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Clear();
+            IO.Theme ActiveTheme = GameState.IO.GetActiveTheme();
+            GameState.IO.SetTheme(IO.Theme.Title);
+            GameState.IO.Clear();
             PrintCentered(gameTitle);
-            Console.ResetColor();
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.BackgroundColor = ConsoleColor.Yellow;
             string tagline1 = "How many licks does it take to get to the center of a Tootsie Pop?";
             string tagline2 = "The world may never know...";
             PrintCentered(tagline1);
@@ -113,11 +110,9 @@ namespace TPGame.Handlers
             PrintLine("");
             string start = "Press any key to begin";
             PrintCentered(start);
-            Console.ReadKey();
-            Console.ResetColor();
-            Console.BackgroundColor = ConsoleColor.White;
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.Clear();
+            GameState.IO.ReadKey();
+            GameState.IO.SetTheme(ActiveTheme);
+            GameState.IO.Clear();
         }
 
         public static void RespondWithJokes(string target) 

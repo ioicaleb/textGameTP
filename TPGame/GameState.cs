@@ -5,6 +5,7 @@ using TPGame.Interactables;
 using TPGame.Rooms;
 using TPGame.Dictionaries;
 using TPGame.Commands;
+using TPGame.IO;
 
 namespace TPGame
 {
@@ -24,6 +25,7 @@ namespace TPGame
         public Enemy Lollipop { get; set; } = new();
         public bool GameOver {get; set;} = false;
         public string GetCurrentLocation() => CurrentLocation.Name;
+        public static IGameIO IO { get; set; } = new ConsoleIO();
         public static void NewGame() => Current = new GameState();
 
         public GameState()
