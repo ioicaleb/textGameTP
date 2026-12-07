@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 
 namespace TPGame.IO
 {
@@ -7,8 +8,11 @@ namespace TPGame.IO
         public void Write(string text) => Console.Write(text);
         public void Write() => Console.WriteLine();
         public void Write(char text) => Console.Write(text);
-        public string ReadLine() =>Console.ReadLine();
-        public void ReadKey() => Console.ReadKey();
+        public Task<string> ReadLineAsync() => Task.FromResult(Console.ReadLine());
+        public Task ReadKeyAsync() {
+            Console.ReadKey();
+            return Task.CompletedTask;
+        }
         public void Clear() => Console.Clear();
         public void Pause(int ms) => System.Threading.Thread.Sleep(ms);
         public int Width => Console.WindowWidth;

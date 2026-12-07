@@ -9,95 +9,95 @@ namespace Tests
     public class FullGameTest
     {
         [TestMethod]
-        public void TestFullGame()
+        public async Task TestFullGame()
         {
             //Arrange
             GameState.NewGame();
             DialogueHandler.SkipDelays = true;
 
             //Act
-            PlayGameForMe();
+            await PlayGameForMe();
             
             //Assert
             Assert.IsTrue(GameState.Current.GameOver);
         }
     
-        public static void PlayGameForMe()
+        public static async Task PlayGameForMe()
         {
-            InputHandler.CreateSendAction(["use", "light switch"]);
-            InputHandler.CreateSendAction(["get", "tool belt"]);
-            InputHandler.CreateSendAction(["move", "kitchen"]);
-            InputHandler.CreateSendAction(["get", "knife"]);
-            InputHandler.CreateSendAction(["get", "water bottle"]);
-            InputHandler.CreateSendAction(["use", "water bowl"]);
-            InputHandler.CreateSendAction(["use", "water bottle"]);
+            await InputHandler.CreateSendAction(["use", "light switch"]);
+            await InputHandler.CreateSendAction(["get", "tool belt"]);
+            await InputHandler.CreateSendAction(["move", "kitchen"]);
+            await InputHandler.CreateSendAction(["get", "knife"]);
+            await InputHandler.CreateSendAction(["get", "water bottle"]);
+            await InputHandler.CreateSendAction(["use", "water bowl"]);
+            await InputHandler.CreateSendAction(["use", "water bottle"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "living room"]);
-            InputHandler.CreateSendAction(["get", "mints"]);
-            InputHandler.CreateSendAction(["get", "key"]);
+            await InputHandler.CreateSendAction(["move", "living room"]);
+            await InputHandler.CreateSendAction(["get", "mints"]);
+            await InputHandler.CreateSendAction(["get", "key"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "guest bedroom"]);
-            InputHandler.CreateSendAction(["get", "guard"]);
+            await InputHandler.CreateSendAction(["move", "guest bedroom"]);
+            await InputHandler.CreateSendAction(["get", "guard"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "bathroom"]);
-            InputHandler.CreateSendAction(["get", "dentures"]);
-            InputHandler.CreateSendAction(["use", "toilet"]);
-            InputHandler.CreateSendAction(["use", "water bottle"]);
+            await InputHandler.CreateSendAction(["move", "bathroom"]);
+            await InputHandler.CreateSendAction(["get", "dentures"]);
+            await InputHandler.CreateSendAction(["use", "toilet"]);
+            await InputHandler.CreateSendAction(["use", "water bottle"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "office"]);
-            InputHandler.CreateSendAction(["get", "batteries"]);
+            await InputHandler.CreateSendAction(["move", "office"]);
+            await InputHandler.CreateSendAction(["get", "batteries"]);
             GameState.Current.InCombat = false;
             GrindXP();
-            InputHandler.CreateSendAction(["move", "garage"]);
-            InputHandler.CreateSendAction(["use", "key"]);
-            InputHandler.CreateSendAction(["use", "sander"]);
+            await InputHandler.CreateSendAction(["move", "garage"]);
+            await InputHandler.CreateSendAction(["use", "key"]);
+            await InputHandler.CreateSendAction(["use", "sander"]);
             while (!GameState.Current.CurrentLocation.BossDefeated && GameState.Current.Player.GetSugar() < 100)
             {
-                InputHandler.CreateSendAction(["lick"]);
+                await InputHandler.CreateSendAction(["lick"]);
             }
-            InputHandler.CreateSendAction(["use", "knife"]);
-            InputHandler.CreateSendAction(["get", "ladder"]);
-            InputHandler.CreateSendAction(["move", "attic"]);
-            InputHandler.CreateSendAction(["use", "ladder"]);
-            InputHandler.CreateSendAction(["use", "home gym"]);
+            await InputHandler.CreateSendAction(["use", "knife"]);
+            await InputHandler.CreateSendAction(["get", "ladder"]);
+            await InputHandler.CreateSendAction(["move", "attic"]);
+            await InputHandler.CreateSendAction(["use", "ladder"]);
+            await InputHandler.CreateSendAction(["use", "home gym"]);
             while (!GameState.Current.CurrentLocation.BossDefeated && GameState.Current.Player.GetSugar() < 100)
             {
-                InputHandler.CreateSendAction(["lick"]);
+                await InputHandler.CreateSendAction(["lick"]);
             }
-            InputHandler.CreateSendAction(["get", "lantern"]);
-            InputHandler.CreateSendAction(["use", "batteries"]);
-            InputHandler.CreateSendAction(["move", "basement"]);
-            InputHandler.CreateSendAction(["use", "lantern"]);
-            InputHandler.CreateSendAction(["use", "milk crates"]);
+            await InputHandler.CreateSendAction(["get", "lantern"]);
+            await InputHandler.CreateSendAction(["use", "batteries"]);
+            await InputHandler.CreateSendAction(["move", "basement"]);
+            await InputHandler.CreateSendAction(["use", "lantern"]);
+            await InputHandler.CreateSendAction(["use", "milk crates"]);
             while (!GameState.Current.CurrentLocation.BossDefeated && GameState.Current.Player.GetSugar() < 100)
             {
-                InputHandler.CreateSendAction(["lick"]);
+                await InputHandler.CreateSendAction(["lick"]);
             }
-            InputHandler.CreateSendAction(["get", "shovel"]);
-            InputHandler.CreateSendAction(["get", "metal detector"]);
-            InputHandler.CreateSendAction(["use", "water main"]);
-            InputHandler.CreateSendAction(["move", "kitchen"]);
-            InputHandler.CreateSendAction(["use", "sink"]);
+            await InputHandler.CreateSendAction(["get", "shovel"]);
+            await InputHandler.CreateSendAction(["get", "metal detector"]);
+            await InputHandler.CreateSendAction(["use", "water main"]);
+            await InputHandler.CreateSendAction(["move", "kitchen"]);
+            await InputHandler.CreateSendAction(["use", "sink"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "bathroom"]);
-            InputHandler.CreateSendAction(["use", "sink"]);
+            await InputHandler.CreateSendAction(["move", "bathroom"]);
+            await InputHandler.CreateSendAction(["use", "sink"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["move", "backyard"]);
+            await InputHandler.CreateSendAction(["move", "backyard"]);
             GameState.Current.InCombat = false;
-            InputHandler.CreateSendAction(["use", "metal detector"]);
-            InputHandler.CreateSendAction(["use", "shovel"]);
-            InputHandler.CreateSendAction(["use", "switch"]);
-            InputHandler.CreateSendAction(["move", "hidden room"]);
-            InputHandler.CreateSendAction(["use", "knife"]);
-            InputHandler.CreateSendAction(["use", "shovel"]);
-            InputHandler.CreateSendAction(["use", "water bottle"]);
+            await InputHandler.CreateSendAction(["use", "metal detector"]);
+            await InputHandler.CreateSendAction(["use", "shovel"]);
+            await InputHandler.CreateSendAction(["use", "switch"]);
+            await InputHandler.CreateSendAction(["move", "hidden room"]);
+            await InputHandler.CreateSendAction(["use", "knife"]);
+            await InputHandler.CreateSendAction(["use", "shovel"]);
+            await InputHandler.CreateSendAction(["use", "water bottle"]);
             while (!GameState.Current.CurrentLocation.BossDefeated && GameState.Current.Player.GetSugar() < 100)
             {
-                InputHandler.CreateSendAction(["lick"]);
+                await InputHandler.CreateSendAction(["lick"]);
             }
-            InputHandler.CreateSendAction(["use", "mints"]);
-            InputHandler.CreateSendAction(["use", "mints"]);
-            InputHandler.CreateSendAction(["use", "button"]);
+            await InputHandler.CreateSendAction(["use", "mints"]);
+            await InputHandler.CreateSendAction(["use", "mints"]);
+            await InputHandler.CreateSendAction(["use", "button"]);
         }
 
         private static void GrindXP()

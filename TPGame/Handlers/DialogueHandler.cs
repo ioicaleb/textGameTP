@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 
 namespace TPGame.Handlers
 {
@@ -72,7 +73,7 @@ namespace TPGame.Handlers
         /// <summary>
         /// Displays the title screen
         /// </summary>
-        public static void Title()
+        public static async Task Title()
         {
             string gameTitle = @"
                     ___   __ __    ___  _____ ______      ______   ___       ______  __ __    ___ 
@@ -110,7 +111,7 @@ namespace TPGame.Handlers
             PrintLine("");
             string start = "Press any key to begin";
             PrintCentered(start);
-            GameState.IO.ReadKey();
+            await GameState.IO.ReadKeyAsync();
             GameState.IO.SetTheme(ActiveTheme);
             GameState.IO.Clear();
         }

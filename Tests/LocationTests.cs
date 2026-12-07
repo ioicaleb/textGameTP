@@ -57,7 +57,7 @@ namespace Tests
         }
 
         [TestMethod]
-        public void CurrentLocationChanges()
+        public async Task CurrentLocationChanges()
         {
             //Arrange
             GameState.NewGame();
@@ -65,7 +65,7 @@ namespace Tests
             DialogueHandler.SkipDelays = true;
 
             //Assert
-            Assert.IsTrue(RoomCommand.ChangeRoom(location));
+            Assert.IsTrue(await RoomCommand.ChangeRoom(location));
         }
 
         [TestMethod]

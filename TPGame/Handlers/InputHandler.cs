@@ -1,6 +1,7 @@
 ﻿using TPGame.Commands;
 using TPGame.Models;
 using TPGame.Dictionaries;
+using System.Threading.Tasks;
 
 namespace TPGame.Handlers
 {
@@ -11,7 +12,7 @@ namespace TPGame.Handlers
         /// Checks action and redirects to appropriate command
         /// </summary>
         /// <param name="action">command and target to be redirected</param>
-        public static void HandleAction(InputAction action)
+        public static async Task HandleAction(InputAction action)
         {
             switch (action.Command)
             {
@@ -21,9 +22,9 @@ namespace TPGame.Handlers
                 case "move":
                     while(action.Target == "" || action.Target == null)
                     {
-                        action.Target = UserInput.GetString("Please specify a room to move to.");
+                        action.Target = await UserInput.GetString("Please specify a room to move to.");
                     }
-                    if (RoomCommand.ChangeRoom(action.Target) && GameState.Current.InCombat && !GameState.Current.CurrentLocation.BossDefeated)
+                    if (await RoomCommand.ChangeRoom(action.Target) && GameState.Current.InCombat && !GameState.Current.CurrentLocation.BossDefeated)
                     {
                         CharacterCommand.SpawnEnemy(GameState.Current.CurrentLocation.Name);
                     }
@@ -32,16 +33,16 @@ namespace TPGame.Handlers
                     CollectionsHandler.ListRooms();
                     break;
                 case "check":
-                    StuffCommand.CheckItem(action.Target);
+                    await StuffCommand.CheckItem(action.Target);
                     break;
                 case "open":
                 case "use":
-                    StuffCommand.UseItem(action.Target, GameState.Current.CurrentLocation);
+                    await StuffCommand.UseItem(action.Target, GameState.Current.CurrentLocation);
                     break;
                 case "take":
                 case "grab":
                 case "get":
-                    StuffCommand.GetItem(action.Target, GameState.Current.CurrentLocation);
+                    await StuffCommand.GetItem(action.Target, GameState.Current.CurrentLocation);
                     break;
                 case "help":
                     CollectionsHandler.ListInputs();
@@ -50,7 +51,7 @@ namespace TPGame.Handlers
                     Hints.DisplayHints();
                     break;
                 case "quit":
-                    CommandHandler.QuitGame();
+                     await CommandHandler.QuitGame();
                     break;
                 case "search":
                     if (action.Target == "" || action.Target == null || CollectionsHandler.VerifyRoom(char.ToUpper(action.Target[0]) + action.Target.Substring(1)))
@@ -79,10 +80,10 @@ namespace TPGame.Handlers
             GameState.Current.InCombat = true;
         }
 
-        public static void CreateSendAction(string[] input)
+        public static async Task CreateSendAction(string[] input)
         {
             InputAction action = new(input);
-            HandleAction(action);
+            await HandleAction(action);
         }
     }
 }

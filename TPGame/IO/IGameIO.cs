@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+
 namespace TPGame.IO
 {
     public enum Theme
@@ -16,9 +18,9 @@ namespace TPGame.IO
 
         void Write();
 
-        string ReadLine();
+        Task<string> ReadLineAsync();
 
-        void ReadKey();
+        Task ReadKeyAsync();
 
         void Clear();
 

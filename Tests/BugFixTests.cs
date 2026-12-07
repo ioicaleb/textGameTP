@@ -4,7 +4,6 @@ using TPGame.Handlers;
 using TPGame.Dictionaries;
 using TPGame.Commands;
 using TPGame.Rooms;
-using TPGame.Items;
 using TPGame.Interactables;
 
 namespace Tests
@@ -28,7 +27,7 @@ namespace Tests
         }
 
         [TestMethod]
-        public void CanUseKnifeOnKing()
+        public async Task CanUseKnifeOnKing()
         {
             //Arrange
             GameState.NewGame();
@@ -41,17 +40,17 @@ namespace Tests
             }
             GameState.Current.Inventory.Add(CollectionsHandler.VerifyItem(Names.Knife));
             CollectionsHandler.AddHiddenRoom();
-            RoomCommand.ChangeRoom(Names.HiddenRoom);
+            await RoomCommand.ChangeRoom(Names.HiddenRoom);
             GameState.Current.Lollipop = new Enemy(Names.King);
             int initialHealth = GameState.Current.Lollipop.Health;
-            InputHandler.CreateSendAction(["use", Names.Knife]);
+            await InputHandler.CreateSendAction(["use", Names.Knife]);
 
             //Assert
             Assert.IsLessThan(initialHealth, GameState.Current.Lollipop.Health);
         }
 
         [TestMethod]
-        public void KnifeOnlyMakesOneLadder()
+        public async Task KnifeOnlyMakesOneLadder()
         {
             //Arrange
             GameState.NewGame();
@@ -66,9 +65,9 @@ namespace Tests
                 i++;
             }
             CollectionsHandler.CheckRoom(Names.Garage).DefeatBoss();
-            RoomCommand.ChangeRoom(Names.Garage);
-            InputHandler.CreateSendAction(["use", Names.Knife]);
-            InputHandler.CreateSendAction(["use", Names.Knife]);
+            await RoomCommand.ChangeRoom(Names.Garage);
+            await InputHandler.CreateSendAction(["use", Names.Knife]);
+            await InputHandler.CreateSendAction(["use", Names.Knife]);
 
             //Assert
             Assert.AreEqual(1, CollectionsHandler.CheckRoom(Names.Garage).GetItems.Count(x => x == Names.Ladder));

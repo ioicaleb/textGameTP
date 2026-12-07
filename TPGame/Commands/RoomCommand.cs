@@ -2,6 +2,7 @@
 using TPGame.Handlers;
 using TPGame.Models;
 using TPGame.Dictionaries;
+using System.Threading.Tasks;
 
 namespace TPGame.Commands
 {
@@ -33,11 +34,11 @@ namespace TPGame.Commands
         /// Changes the current location and displays room information
         /// </summary>
         /// <param name="place"></param>
-        public static bool ChangeRoom(string target)
+        public static async Task<bool> ChangeRoom(string target)
         {
             if (GameState.Current.InCombat)
             {
-                if (!UserInput.GetBool("Do you want to flee combat? (Y/N) "))
+                if (!await UserInput.GetBool("Do you want to flee combat? (Y/N) "))
                 {
                     return false;
                 }

@@ -3,6 +3,7 @@ using TPGame.Models;
 using TPGame.Rooms;
 using TPGame.Items;
 using TPGame.Dictionaries;
+using System.Threading.Tasks;
 
 namespace TPGame.Commands
 {
@@ -12,9 +13,9 @@ namespace TPGame.Commands
         /// Verifies target and item before displaying item description
         /// </summary>
         /// <param name="target"></param>
-        public static void CheckItem(string target)
+        public static async Task CheckItem(string target)
         {
-            target ??= UserInput.GetString("What item do you want to check?");
+            target ??= await UserInput.GetString("What item do you want to check?");
             Item item = CollectionsHandler.CheckInventory(target);
             if (item != null)
             {
@@ -45,9 +46,9 @@ namespace TPGame.Commands
         /// </summary>
         /// <param name="target">action target</param>
         /// <param name="currentLocation">room item is being used</param>
-        public static void UseItem(string target, Room currentLocation)
+        public static async Task UseItem(string target, Room currentLocation)
         {
-            target ??= UserInput.GetString("What item do you want to use?");
+            target ??= await UserInput.GetString("What item do you want to use?");
             Item item = CollectionsHandler.CheckInventory(target);
             if (item != null)
             {
@@ -98,9 +99,9 @@ namespace TPGame.Commands
         /// </summary>
         /// <param name="target"></param>
         /// <param name="currentLocation"></param>
-        public static void GetItem(string target, Room currentLocation)
+        public static async Task GetItem(string target, Room currentLocation)
         {
-            target ??= UserInput.GetString("What item do you want to take?");
+            target ??= await UserInput.GetString("What item do you want to take?");
             Item item = CollectionsHandler.VerifyItem(target);
             if (item != null)
             {

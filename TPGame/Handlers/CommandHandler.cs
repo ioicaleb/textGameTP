@@ -1,6 +1,7 @@
 ﻿using TPGame.Models;
 using System;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace TPGame.Handlers
 {
@@ -10,22 +11,22 @@ namespace TPGame.Handlers
         /// <summary>
         /// Displays the title, displays opening monologue, prompts user for tutorial, and handles main gameplay loop
         /// </summary>
-        public static void StartGame()
+        public static async Task StartGame()
         {
             GameState.NewGame();
             GameState.IO.SetTheme(IO.Theme.Normal);
 #if RELEASE
-            DialogueHandler.Title();
+            await DialogueHandler.Title();
             DialogueHandler.OpeningMonologue();
-            GameState.IO.ReadKey();
+            await GameState.IO.ReadKeyAsync();
             GameState.IO.Clear();
             GameState.IO.SetTheme(IO.Theme.Normal);
 #endif
             try
             {
-                if (UserInput.GetBool("Do you want a tutorial?: "))
+                if (await UserInput.GetBool("Do you want a tutorial?: "))
                 {
-                     new TutorialHandler().Teach();
+                    await new TutorialHandler().Teach();
                 }
                 else
                 {
@@ -38,7 +39,7 @@ namespace TPGame.Handlers
 
                 while (!GameState.Current.GameOver)
                 {
-                    InputHandler.HandleAction(UserInput.GetAction());
+                    await InputHandler.HandleAction(await UserInput.GetAction());
                     DialogueHandler.PrintLine("");
                 }
             }
@@ -49,6 +50,9 @@ namespace TPGame.Handlers
                 DialogueHandler.PrintLine("No more input. Thanks for playing!");
                 GameState.Current.GameOver = true;
             }
+            await GameState.IO.ReadLineAsync();
+            DialogueHandler.PrintLine("Bye! Thanks for playing!");
+            
             GameState.IO.SetTheme(IO.Theme.Normal);
         }
 
@@ -60,11 +64,7 @@ namespace TPGame.Handlers
         {
             DialogueHandler.PrintLine($"Congratulations! You have answered the age old question! It took {GameState.Current.Player.GetLicks()} licks to get to the center of yourself.");
             DialogueHandler.PrintLine("Thanks for playing! To quit out of the game, press enter.");
-            GameState.IO.ReadLine();
-            DialogueHandler.PrintLine("Bye! Have a good one!");
-            DialogueHandler.AddPause(600);
             GameState.Current.GameOver = true;
-            GameState.IO.Clear();
         }
 
         /// <summary>
@@ -83,20 +83,18 @@ namespace TPGame.Handlers
             DialogueHandler.PrintLine("You can't go on. You'll have to start over and try again.");
             DialogueHandler.AddPause(300);
             DialogueHandler.PrintLine("Sorry, but your game is over. Press Enter to quit.");
-            GameState.IO.ReadLine();
-            DialogueHandler.PrintLine("Bye! Thanks for playing!");
             GameState.Current.GameOver = true;
         }
 
         /// <summary>
         /// Ends the game prematurely
         /// </summary>
-        public static void QuitGame()
+        public static async Task QuitGame()
         {
-            if (UserInput.GetBool("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: "))
+            if (await UserInput.GetBool("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: "))
             {
-                DialogueHandler.PrintLine("Bye! Thanks for playing!");
                 GameState.Current.GameOver = true;
+                DialogueHandler.Print("Press Enter to QUIT");
             }
         }
     }

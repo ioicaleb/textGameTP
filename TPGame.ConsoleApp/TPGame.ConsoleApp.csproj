@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>TootsiePopText</PackageId>
+    <ApplicationIcon>TP.ico</ApplicationIcon>
+    <AssemblyName>Quest to the Center of a Tootsie Pop</AssemblyName>
+    <WarningsAsErrors>CS4014</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="TP.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TPGame\TPGame.csproj" />
+  </ItemGroup>
+  
+</Project>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Threading.Tasks;
 using TPGame.Handlers;
 
 namespace TPGame.Models
@@ -11,10 +12,10 @@ namespace TPGame.Models
         /// </summary>
         /// <param name="message"></param>
         /// <returns></returns>
-        public static string GetString(string message)
+        public static async Task<string> GetString(string message)
         {
             DialogueHandler.Print(message + " ");
-            return ReadRequired("Please enter a response: ");
+            return await ReadRequiredAsync("Please enter a response: ");
         }
 
         /// <summary>
@@ -23,13 +24,13 @@ namespace TPGame.Models
         /// Second word = Target
         /// </summary>
         /// <returns></returns>
-        public static InputAction GetAction() => GetAction("What do you do?: ");
+        public static Task<InputAction> GetAction() => GetAction("What do you do?: ");
 
-        public static InputAction GetAction(string message)
+        public static async Task<InputAction> GetAction(string message)
         {
             DialogueHandler.Print(message);
-            string input = ReadRequired("Please enter a command: ").ToLower();
-            string[] inputSplit = input.Split(" ");
+            string input = await ReadRequiredAsync("Please enter a command: ");
+            string[] inputSplit = input.ToLower().Split(" ");
             return new InputAction(inputSplit);
         }
 
@@ -39,12 +40,13 @@ namespace TPGame.Models
         /// </summary>
         /// <param name="message"></param>
         /// <returns></returns>
-        public static bool GetBool(string message)
+        public static async Task<bool> GetBool(string message)
         {
             while (true)
             {
                 DialogueHandler.Print(message);
-                string input = ReadRequired("Please enter Y or N: ").ToLower();
+                string input = await ReadRequiredAsync("Please enter Y or N: ");
+                input = input.ToLower();
                 if (input == "y" || input == "yes")
                 {
                     return true;
@@ -64,13 +66,13 @@ namespace TPGame.Models
         /// </summary>
         /// <param name="retryMessage">shown when the player enters nothing</param>
         /// <returns>the trimmed input</returns>
-        private static string ReadRequired(string retryMessage)
+        private static async Task<string> ReadRequiredAsync(string retryMessage)
         {
-            string input = GameState.IO.ReadLine();
+            string input = await GameState.IO.ReadLineAsync();
             while (input != null && input.Trim() == "")
             {
                 DialogueHandler.Print(retryMessage);
-                input = GameState.IO.ReadLine();
+                input = await GameState.IO.ReadLineAsync();
             }
             if (input == null)
             {
