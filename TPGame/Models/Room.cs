@@ -23,7 +23,7 @@ namespace TPGame.Models
 
         /// <summary>
         /// Gets a random number and checks it against the current locations encounter chance
-        /// If the result is higher than the encounter chance, an encounter occurs
+        /// If the result is lower than the encounter chance, an encounter occurs
         /// </summary>
         public virtual bool RollEncounter() => EncounterChance > Random.Shared.NextDouble();
 
