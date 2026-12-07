@@ -1,93 +1,105 @@
-using TPGame.Handlers;
+﻿using System.Collections.Generic;
 using TPGame.Models;
-using System;
+using TPGame.Items;
+using TPGame.Interactables;
+using TPGame.Rooms;
+using TPGame.Dictionaries;
+using TPGame.Commands;
 
 namespace TPGame
 {
+    /// <summary>
+    /// Represents the state of the game, including the player's inventory, current location, and other game-related data.
+    /// </summary>
     public class GameState
     {
-        /// <summary>
-        /// Displays the title, displays opening monologue, prompts user for tutorial, and handles main gameplay loop
-        /// </summary>
-        public void StartGame()
+        public static GameState Current { get; private set; }
+        public List<Item> Inventory {get; set;}
+        public List<Room> Rooms {get; set;}
+        public Item[] AllItems {get; set;}
+        public Interactable[] AllInteractables {get; set;}
+        public Room CurrentLocation { get; set; }
+        public bool InCombat { get; set; }
+        public Player Player { get; set; } = new();
+        public Enemy Lollipop { get; set; } = new();
+        public bool GameOver {get; set;} = false;
+        public string GetCurrentLocation() => CurrentLocation.Name;
+        public static void NewGame() => Current = new GameState();
+
+        public GameState()
         {
-            Enum defaultCBG = Console.BackgroundColor;
-            Enum defaultCFG = Console.ForegroundColor;
-#if RELEASE
-            DialogueHandler.Title();
-            DialogueHandler.OpeningMonologue();
-            Console.ReadKey();
-            Console.Clear();
-#endif
-            if (UserInput.GetBool("Do you want a tutorial?: "))
-            {
-                 new TutorialHandler().Teach();
-            }
-            else
-            {
-                DialogueHandler.PrintLine("I understand. Let's just drop you right into it.");
-                DialogueHandler.AddPause(600);
-                Console.Clear();
-                DialogueHandler.PrintLine("You hop out of your bed. You're in your master bedroom.");
-                Console.WriteLine();
-            }
-
-            while (!GameOver)
-            {
-                InputHandler.HandleAction(UserInput.GetAction());
-                DialogueHandler.PrintLine("");
-            }
-
-            Console.BackgroundColor = (ConsoleColor)defaultCBG;
-            Console.ForegroundColor = (ConsoleColor)defaultCFG;
+            Inventory = [];
+            InCombat = false;
+            GameOver = false;
+            Player = new Player();
+            Lollipop = new Enemy();
+            Rooms =
+            [
+                new Attic(),
+                new Backyard(),
+                new Basement(),
+                new Bathroom(),
+                new DiningRoom(),
+                new Garage(),
+                new GuestBedroom(),
+                new Kitchen(),
+                new LivingRoom(),
+                new MasterBedroom(),
+                new Office(),
+                new Pantry()
+            ];
+            AllItems =
+            [
+                new Batteries(),
+                new CampingLantern(),
+                new Dentures(),
+                new Guard(),
+                new HintList(),
+                new Key(),
+                new Knife(),
+                new Ladder(),
+                new MetalDetector(),
+                new Mints(),
+                new Shovel(),
+                new ToolBelt(),
+                new WaterBottle()
+            ];
+            AllInteractables =
+            [
+                new Bathtub(),
+                new Bed(Names.MasterBedroom),
+                new Bed(Names.GuestBedroom),
+                new BuriedSwitch(),
+                new EndGame(),
+                new Cabinet(),
+                new Candles(),
+                new Chair(),
+                new Car(),
+                new Chest(),
+                new Closet(),
+                new Computer(),
+                new Couch(),
+                new CraftBench(),
+                new Desk(),
+                new Dresser(),
+                new Fridge(),
+                new Furnace(),
+                new HomeGym(),
+                new LawnMower(),
+                new LightSwitch(),
+                new MedicineCabinet(),
+                new MilkCrates(),
+                new Nightstand(),
+                new Sander(),
+                new Sink(Names.Kitchen),
+                new Sink(Names.Bathroom),
+                new Table(),
+                new Toilet(),
+                new Towel(),
+                new WaterBowl(),
+                new WaterMain()
+            ];
+            CurrentLocation = Rooms.Find(r => r.Name == Names.MasterBedroom);
         }
-
-        /// <summary>
-        /// Display win game text and end game
-        /// Returns player to start screen
-        /// </summary>
-        public void WinGame()
-        {
-            GameOver = true;
-            DialogueHandler.PrintLine($"Congratulations! You have answered the age old question! It took {InputHandler.Character.Player.GetLicks()} licks to get to the center of yourself.");
-            DialogueHandler.PrintLine("Thanks for playing! To quit out of the game, press enter.");
-            Console.Read();
-            DialogueHandler.PrintLine("Bye! Have a good one!");
-            DialogueHandler.AddPause(600);
-            Console.Clear();
-        }
-
-        /// <summary>
-        /// Display fail condition text and end game
-        /// Returns player to start screen
-        /// </summary>
-        public void LoseGame()
-        {
-            GameOver = true;
-            DialogueHandler.PrintLine("Your head aches.");
-            DialogueHandler.AddPause(300);
-            DialogueHandler.PrintLine("Your vision blurs.");
-            DialogueHandler.AddPause(300);
-            DialogueHandler.PrintLine("Every muscle in your body spasms and twitches.");
-            DialogueHandler.AddPause(300);
-            DialogueHandler.PrintLine("You collapse to the ground. Your sugar level is too high! It's a sugar crash!");
-            DialogueHandler.PrintLine("You can't go on. You'll have to start over and try again.");
-            DialogueHandler.AddPause(300);
-            DialogueHandler.PrintLine("Sorry, but your game is over. Press Enter to quit.");
-        }
-
-        /// <summary>
-        /// Ends the game prematurely
-        /// </summary>
-        public void QuitGame()
-        {
-            DialogueHandler.Print("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: ");
-            string quit = Console.ReadLine();
-            if (quit.ToLower() == "y" || quit.ToLower() == "yes")
-            {
-                DialogueHandler.PrintLine("Bye! Thanks for playing!");
-                GameOver = true;
-            }
-        }            
     }
 }

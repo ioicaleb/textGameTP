@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public Chair()
         {
-            Name = "chair";
+            Name = Names.Chair;
             Description = "An affordable wooden chair with a cushioned seat. Well-maintained and recently reupholstered, you're very proud of your dining room chairs.";
         }
 

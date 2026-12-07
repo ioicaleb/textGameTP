@@ -1,5 +1,6 @@
 ﻿using TPGame.Dictionaries;
 using TPGame.Models;
+using TPGame.Handlers;
 
 namespace TPGame.Interactables
 {
@@ -7,14 +8,14 @@ namespace TPGame.Interactables
     {
         public Desk()
         {
-            Name = "desk";
+            Name = Names.Desk;
             Description = "A white wooden desk where you do all of your vaguely defined work.";
         }
 
         public override void UseInteractable()
         {
             string message;
-            if (!Collections.VerifyInventory("batteries"))
+            if (!CollectionsHandler.VerifyInventory(Names.Batteries))
             {
                 message = "You pull out the drawer and see 4 BATTERIES. They're size C.";
             }

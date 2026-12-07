@@ -9,7 +9,7 @@ namespace TPGame.Items
     {
         public Mints()
         {
-            Name = "mints";
+            Name = Names.Mints;
             Description = "A handful of spearmint candies. The smell is powerful enough that you can smell them from your hand. You did dig these out from your couch cushions so they are covered in lint and some unidentifiable crumbs.";
         }
 
@@ -24,14 +24,14 @@ namespace TPGame.Items
         public override void UseItem()
         {
             string message;
-            HiddenRoom room = (HiddenRoom)Collections.VerifyRoom("Hidden Room");
+            HiddenRoom room = (HiddenRoom)CollectionsHandler.CheckRoom(Names.HiddenRoom);
             if (room != null && room.BossDefeated)
             {
                 if (PlotDiscovered)
                 {
                     Eaten = true;
                     message = "You shove the mints into your mouth, sucking and biting down as they scream and wail at their plan failing.\nThe weird voice in your head hasn't gone away yet, but you're confident that once the mints dissolve and get digested you'll return to normal.\nThe only thing to do is to USE the BUTTON and end this madness.";
-                    Collections.HideUsedItem(Name);
+                    CollectionsHandler.HideUsedItem(Name);
                 }
                 else
                 {

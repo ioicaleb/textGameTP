@@ -1,5 +1,6 @@
 ﻿using TPGame.Models;
 using TPGame.Dictionaries;
+using TPGame.Handlers;
 
 namespace TPGame.Items
 {
@@ -7,21 +8,21 @@ namespace TPGame.Items
     {
         public Batteries()
         {
-            Name = "batteries";
+            Name = Names.Batteries;
             Description = "Four C batteries that should have enough juice to power the lantern for as long as you need.";
         }
 
         public override void UseItem()
         {
             string message;
-            CampingLantern campingLantern = (CampingLantern)Collections.CheckInventory("lantern");
+            CampingLantern campingLantern = (CampingLantern)CollectionsHandler.CheckInventory(Names.CampingLantern);
             if (campingLantern != null)
             {
                 if (!campingLantern.HasBatteries)
                 {
                     campingLantern.HasBatteries = true;
                     message = "You remove the pack to the lantern and insert the batteries. You test the lantern to see that it does turn on now. To preserve batteries, you switch the lantern back off.";
-                    Collections.HideUsedItem(Name);
+                    CollectionsHandler.HideUsedItem(Name);
                 }
                 else
                 {

@@ -1,5 +1,6 @@
 ﻿using TPGame.Dictionaries;
 using TPGame.Models;
+using TPGame.Handlers;
 
 namespace TPGame.Interactables
 {
@@ -7,14 +8,14 @@ namespace TPGame.Interactables
     {
         public Cabinet() 
         {
-            Name = "cabinet";
+            Name = Names.Cabinet;
             Description = "The handleless doors of the cabinets look like they could use a cleaning, but you're overall proud of your kitchen.";
         }
 
         public override void UseInteractable()
         {
             string message = "You open the cabinet doors.";
-            if (!Collections.VerifyInventory("water bottle"))
+            if (!CollectionsHandler.VerifyInventory(Names.WaterBottle))
             {
                 message += " On one shelf is a WATER BOTTLE that looks like it's been cleaned recently.";
             }

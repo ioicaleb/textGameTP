@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using TPGame.Models;
 using TPGame.Handlers;
 using TPGame.Rooms;
-using TPGame.Commands;
 using System.Linq;
 
 namespace TPGame.Dictionaries
@@ -15,7 +13,7 @@ namespace TPGame.Dictionaries
         /// </summary>
         public static void DisplayHints()
         {
-            if (!Collections.VerifyInventory("hints"))
+            if (!CollectionsHandler.VerifyInventory(Names.HintList))
             {
                 DialogueHandler.PrintLine("Don't panic. Just stick to the plan.");
                 DialogueHandler.AddPause(800);
@@ -30,30 +28,38 @@ namespace TPGame.Dictionaries
             else
             {
 
-                string[] itemOrder = ["tool belt", "water bottle", "key", "knife", "ladder", "lantern", "batteries", "metal detector", "shovel", "dentures", "guard"];
+                string[] itemOrder = [Names.ToolBelt, Names.WaterBottle, Names.Key, Names.Knife, Names.Ladder, Names.CampingLantern, Names.Batteries, Names.MetalDetector, Names.Shovel, Names.Dentures, Names.Guard];
                 string missing = "";
 
-                foreach (Item i in Array.FindAll(Collections.AllItems, i => !(Collections.VerifyInventory(i.Name))))
+                foreach (string name in itemOrder)
                 {
-                    missing = i.Name;
+                    if (!CollectionsHandler.VerifyInventory(name))
+                    {
+                        missing = name;
+                        break;
+                    }
                 }
 
                 if (missing != "")
                 {
                     DialogueHandler.PrintLine($"Get {missing}");
                 }
-                else if (missing == "")
+                else if (CollectionsHandler.VerifyRoom(Names.HiddenRoom))
                 {
-                    DialogueHandler.PrintLine($"Get some fresh air");
-                }
-                else if (!Collections.VerifyRoom("Hidden Room").BossDefeated)
-                {
-                    DialogueHandler.PrintLine($"Find what changed");
+                    if (!CollectionsHandler.CheckRoom(Names.HiddenRoom).BossDefeated)
+                    {
+                        DialogueHandler.PrintLine($"Find what changed");
+                    }
+                    else
+                    {
+                        DialogueHandler.PrintLine($"End it!");
+                    }
                 }
                 else
                 {
-                    DialogueHandler.PrintLine($"End it!");
+                    DialogueHandler.PrintLine($"Get some fresh air");
                 }
+
                 switch (Array.IndexOf(itemOrder, missing))
                 {
                     case 0: //tool belt in MB
@@ -68,7 +74,7 @@ namespace TPGame.Dictionaries
                         DialogueHandler.PrintLine("The GARAGE door is locked. As silly as it seemed at the time, it has its own lock and special KEY. You never remember to put it on the hook when you're done with it.\nMaybe it fell out of your pockets when you were sitting around in the LIVING ROOM.");
                         break;
                     case 3: //knife in kitchen
-                        if (((Garage)Collections.VerifyRoom("Garage")).Locked)
+                        if (CollectionsHandler.CheckRoom(Names.Garage).Locked)
                         {
                             DialogueHandler.PrintLine("Don't forget to USE the KEY on the GARAGE door.");
                         }
@@ -78,13 +84,13 @@ namespace TPGame.Dictionaries
                         }
                         break;
                     case 4: //ladder in garage
-                        if (((Garage)Collections.VerifyRoom("Garage")).Locked)
+                        if (CollectionsHandler.CheckRoom(Names.Garage).Locked)
                         {
                             DialogueHandler.PrintLine("Don't forget to USE the KEY on the GARAGE door.");
                         }
-                        else if (InputHandler.Character.Player.GetSticks() < 10)
+                        else if (GameState.Current.Player.GetSticks() < 10)
                         {
-                            DialogueHandler.PrintLine("You need " + (10 - InputHandler.Character.Player.GetSticks()) + " more sticks. The PANTRY is full of lollipops. Go start some trouble there for some extra sticks.");
+                            DialogueHandler.PrintLine("You need " + (10 - GameState.Current.Player.GetSticks()) + " more sticks. The PANTRY is full of lollipops. Go start some trouble there for some extra sticks.");
                         }
                         else
                         {
@@ -92,7 +98,7 @@ namespace TPGame.Dictionaries
                         }
                         break;
                     case 5: //lantern in attic
-                        if (((Attic)Collections.VerifyRoom("Attic")).Locked)
+                        if (CollectionsHandler.CheckRoom(Names.Attic).Locked)
                         {
                             DialogueHandler.PrintLine("Don't forget to USE the LADDER to climb to the ATTIC.");
                         }
@@ -102,7 +108,7 @@ namespace TPGame.Dictionaries
                         DialogueHandler.PrintLine("The lantern won't light itself... Well, not without BATTERIES at least.\nYou have that junk drawer in your OFFICE. Maybe there are BATTERIES in there.");
                         break;
                     case 7: //metal detector in basement
-                        if (((Basement)Collections.VerifyRoom("Basement")).IsDark)
+                        if (CollectionsHandler.CheckRoom(Names.Basement).Locked)
                         {
                             DialogueHandler.PrintLine("Don't forget to USE the LANTERN in the BASEMENT.");
                         }
@@ -112,7 +118,7 @@ namespace TPGame.Dictionaries
                         }
                         break;
                     case 8: //shovel in garage
-                        if (((Backyard)Collections.VerifyRoom("Backyard")).UsableItems.Contains("shovel"))
+                        if (CollectionsHandler.CheckRoom(Names.Backyard).UsableItems.Contains(Names.Shovel))
                         {
                             DialogueHandler.PrintLine("You've found something in the BACKYARD but you can't dig it up with your hands.\nYour SHOVEL is normally in the GARAGE but you had to move it to create space for a personal project. You think it's in the BASEMENT now.");
                         }
@@ -128,27 +134,30 @@ namespace TPGame.Dictionaries
                         DialogueHandler.PrintLine("You have all of the essentials but a little help wouldn't hurt. You can already feel all of the sugar dissolving your teeth. They could use some protection.\nDid you check the GUEST BEDROOM yet? You recently had company. Maybe they left something worthwhile behind.");
                         break;
                     default: //got all items except maybe mints
-                        if (Collections.VerifyRoom("Hidden Room") != null)
+                        if (CollectionsHandler.VerifyRoom(Names.HiddenRoom))
                         {
-                            DialogueHandler.PrintLine("The SWITCH must have changed something! Check the MAP to see if there's anything new that wasn't there before!");
-                        }
-                        else if (InputHandler.GetCurrentLocation() == "Hidden Room" && !Collections.VerifyRoom("Hidden Room").BossDefeated)
-                        {
-                            DialogueHandler.PrintLine("Don't be scared! You have everything you need. Use everything you have to take down the King!");
-                        }
-                        else if (Collections.VerifyRoom("Hidden Room").BossDefeated)
-                        {
-                            if (!Collections.VerifyInventory("mints"))
+                            if (GameState.Current.GetCurrentLocation() == Names.HiddenRoom && !CollectionsHandler.CheckRoom(Names.HiddenRoom).BossDefeated)
                             {
-                                DialogueHandler.PrintLine("Phew! The king has been defeated! You can push that BUTTON on the wall and end this madness.");
+                                DialogueHandler.PrintLine("Don't be scared! You have everything you need. Use everything you have to take down the King!");
                             }
-                            else if (!Collections.VerifyItem("mints").Hide)
+                            else if (CollectionsHandler.CheckRoom(Names.HiddenRoom).BossDefeated)
                             {
-                                DialogueHandler.PrintLine("Phew! The king has been defeated! You can push that BUTTON on the wall, but there's a mysterious laughter coming from your pocket. Oh yeah! You still have those MINTS.");
+                                if (!CollectionsHandler.VerifyInventory(Names.Mints))
+                                {
+                                    DialogueHandler.PrintLine("Phew! The king has been defeated! You can push that BUTTON on the wall and end this madness.");
+                                }
+                                else if (!CollectionsHandler.VerifyItem(Names.Mints).Hide)
+                                {
+                                    DialogueHandler.PrintLine("Phew! The king has been defeated! You can push that BUTTON on the wall, but there's a mysterious laughter coming from your pocket. Oh yeah! You still have those MINTS.");
+                                }
+                                else
+                                {
+                                    DialogueHandler.PrintLine("With the true villains dissolving in your cheeks and stomach, all that remains is the BUTTON on the wall of the HIDDEN ROOM. That should finally resolve this mess.");
+                                }
                             }
                             else
                             {
-                                DialogueHandler.PrintLine("With the true villains dissolving in your cheeks and stomach, all that remains is the BUTTON on the wall of the HIDDEN ROOM. That should finally resolve this mess.");
+                                DialogueHandler.PrintLine("The SWITCH must have changed something! Check the MAP to see if there's anything new that wasn't there before!");
                             }
                         }
                         else

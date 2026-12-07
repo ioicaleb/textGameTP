@@ -24,11 +24,11 @@ namespace TPGame.Models
         public int RollDamage()
         {
             int criticalDamage = 0;
-            if (new Random().NextDouble() > CriticalThreshold) //Deals critical damage
+            if (Random.Shared.NextDouble() > CriticalThreshold) //Deals critical damage
             {
                 criticalDamage = (int)(
-                    (Collections.VerifyInventory("dentures") ? 20 : 10)
-                    * new Random().NextDouble());
+                    (CollectionsHandler.VerifyInventory(Names.Dentures) ? 20 : 10)
+                    * Random.Shared.NextDouble());
                 if (criticalDamage < 1)
                 {
                     criticalDamage = 1;
@@ -36,7 +36,7 @@ namespace TPGame.Models
                 DialogueHandler.Print("Chomp! ");
             }
 
-            return criticalDamage + (Collections.VerifyInventory("guard") ? 3 : 1);
+            return criticalDamage + (CollectionsHandler.VerifyInventory(Names.Guard) ? 3 : 1);
 
         }
 

@@ -1,38 +1,40 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using TPGame;
 using TPGame.Handlers;
-using TPGame.Models;
+
 
 namespace Tests
 {
     [TestClass]
+    [DoNotParallelize]
     public class PlayerTests
     {
         [TestMethod]
         public void SugarLevelIncrements()
         {
             //Arrange
-            Player player = new Player();
+            GameState.NewGame();
 
             //Act
-            player.GainSugar();
-            int result = player.SugarLevel;
+            GameState.Current.Player.IncrementSugar();
+            int result = GameState.Current.Player.GetSugar();
 
             //Assert
             Assert.AreEqual(1, result);
         }
 
         [TestMethod]
-        public void EatCandyReturnsCorrectString()
+        public void EatCandyIncreasesExperience()
         {
             //Arrange
-            Player player = new Player();
+            GameState.NewGame();
+            DialogueHandler.SkipDelays = true;
             
-
             //Act
-            string result = player.EatCandy();
+            GameState.Current.Player.EatCandy();
+            int result = GameState.Current.Player.GetSticks();
 
             //Assert
-            Assert.AreEqual("You now have 1 lolipop sticks!", result);
+            Assert.AreEqual(1, result);
         }
     }
 }

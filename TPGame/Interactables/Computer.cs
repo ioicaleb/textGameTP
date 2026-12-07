@@ -1,6 +1,7 @@
 ﻿using TPGame.Dictionaries;
 using TPGame.Models;
 using TPGame.Items;
+using TPGame.Handlers;
 
 namespace TPGame.Interactables
 {
@@ -8,17 +9,17 @@ namespace TPGame.Interactables
     {
         public Computer()
         {
-            Name = "computer";
+            Name = Names.Computer;
             Description = "The old girl is just as reliable as the day you got her, which is to say not very.";
         }
 
         public override void UseInteractable()
         {
             string message;
-            if (!Collections.VerifyInventory("hints"))
+            if (!CollectionsHandler.VerifyInventory(Names.HintList))
             {
                 message = "You dig through your folders to find your emergency plan. With that printed out, you'll be able to reference your plan whenever you forget it. You hover over the GET HINTS button to send the list to your printer.";
-                Collections.AddInventory(new HintList());
+                CollectionsHandler.AddInventory(new HintList());
             }
             else 
             {

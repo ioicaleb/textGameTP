@@ -1,6 +1,7 @@
 ﻿using TPGame.Dictionaries;
 using TPGame.Rooms;
 using TPGame.Models;
+using TPGame.Handlers;
 
 namespace TPGame.Items
 {
@@ -8,7 +9,7 @@ namespace TPGame.Items
     {
         public CampingLantern()
         {
-            Name = "lantern";
+            Name = Names.CampingLantern;
             Description = "\"For Use In Emergencies\" feels very appropriate right now. The lantern requires 4 'C' batteries, which are not included currently.";
         }
 
@@ -16,7 +17,7 @@ namespace TPGame.Items
 
         public override void GetItem()
         {
-            Attic attic = (Attic)Collections.VerifyRoom("Attic");
+            Attic attic = (Attic)CollectionsHandler.CheckRoom(Names.Attic);
             attic.Description = attic.Description.Split("\n")[0];
             base.GetItem("You attach the handle to a strap on your tool belt. You'll need to add batteries when you have a chance.");
         }
@@ -26,8 +27,8 @@ namespace TPGame.Items
             if (HasBatteries)
             {
                 base.UseItem("You click the switch on the lantern, creating a slightly blue glow.");
-                Collections.HideUsedItem(Name);
-                ((Basement)(Collections.VerifyRoom("Basement"))).Light();
+                CollectionsHandler.HideUsedItem(Name);
+                ((Basement)CollectionsHandler.CheckRoom(Names.Basement)).Light();
             }
             else
             {

@@ -1,4 +1,5 @@
 ﻿using System;
+using TPGame.Dictionaries;
 
 namespace TPGame.Models
 {
@@ -10,7 +11,7 @@ namespace TPGame.Models
 
         public Enemy()
         {
-            Name = Flavors[new Random().Next(0, 5)];
+            Name = Flavors[Random.Shared.Next(0, 5)];
         }
 
         public Enemy(string bossName)
@@ -18,10 +19,10 @@ namespace TPGame.Models
             Name = bossName;
             Health = bossName switch
             {
-                "Bishop" => 20,
-                "Knight" => 40,
-                "Rook" => 60,
-                "King" => 180,
+                Names.Bishop => 20,
+                Names.Knight => 40,
+                Names.Rook => 60,
+                Names.King => 180,
                 _ => 999
             };
         }

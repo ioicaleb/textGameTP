@@ -5,7 +5,7 @@ namespace TPGame.Models
     public class Interactable
     {
         public string Name = "";
-        public string Description = "";
+        public virtual string Description {get; set;} = "";
 
         /// <summary>
         /// Displays text indicating usable item, if there are any

@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Rooms
 {
@@ -6,7 +7,7 @@ namespace TPGame.Rooms
     {
         public Pantry() : base()
         {
-            Name = "Pantry";
+            Name = Names.Pantry;
             EncounterChance = 0.95;
             Description = "As you open the doors to the pantry, you hear rustling all over. There are almost certainly lollipops here. Of course, they're easy to find with a simple SEARCH.";
             Image = @"

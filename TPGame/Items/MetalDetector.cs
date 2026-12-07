@@ -9,13 +9,13 @@ namespace TPGame.Items
     {
         public MetalDetector()
         {
-            Name = "metal detector";
+            Name = Names.MetalDetector;
             Description = "A relatively small, relatively weak metal detector that should be plenty to find what you might need.";
         }
 
         public override void GetItem()
         {
-            Basement basement = (Basement)Collections.VerifyRoom("Basement");
+            Basement basement = (Basement)CollectionsHandler.CheckRoom(Names.Basement);
             basement.Description = basement.Description.Split("\n")[0];
             base.GetItem("You slip the metal detector over your back and through the strap tying it to your back.");
         }
@@ -23,13 +23,13 @@ namespace TPGame.Items
         public override void UseItem()
         {
             string message;
-            if (!((Backyard)(Collections.VerifyRoom("Backyard"))).UsableItems.Contains("shovel"))
+            if (!((Backyard)CollectionsHandler.CheckRoom(Names.Backyard)).UsableItems.Contains(Names.Shovel))
             {
-                ((Backyard)(Collections.VerifyRoom("Backyard"))).UsableItems.Add("shovel");
+                ((Backyard)CollectionsHandler.CheckRoom(Names.Backyard)).UsableItems.Add(Names.Shovel);
                 DialogueHandler.PrintLine("You scan pile after pile, in search of something you hope is there. Your resolve weakens as you wonder if there is anything to find. What are the odds of it being metal?\n*BEEP BEEP*");
                 DialogueHandler.AddPause(300);
                 message = "Very good, apparently. You note the spot.";
-                Collections.HideUsedItem(Name);
+                CollectionsHandler.HideUsedItem(Name);
             }
             else
             {

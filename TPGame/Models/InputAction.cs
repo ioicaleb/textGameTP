@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace TPGame.Models
+﻿namespace TPGame.Models
 {
     public class InputAction
     {
@@ -8,7 +6,10 @@ namespace TPGame.Models
         {
             Command = inputSplit[0].ToLower();
             Target = inputSplit.Length > 1 ? inputSplit[1].ToLower() : null;
-            Target += inputSplit.Length > 2 ? " " + inputSplit[2].ToLower() : "";
+            if (Target != null)
+            {
+                Target += inputSplit.Length > 2 ? " " + inputSplit[2].ToLower() : "";
+            }
         }
 
         public string Command { get; set; }

@@ -8,15 +8,15 @@ namespace TPGame.Items
     {
         public Dentures()
         {
-            Name = "dentures";
+            Name = Names.Dentures;
             Description = "A set of false teeth that look weak but may be able to give you a little more bite. You can bite more aggressively with these on.";
         }
 
         public override void GetItem()
         {
-            InputHandler.Character.Player.SetCrit(0.85);
+            GameState.Current.Player.SetCrit(0.85);
             string message = "You grab the false teeth. Are they dentures? What's the difference? ";
-            if (Collections.VerifyInventory("guard"))
+            if (CollectionsHandler.VerifyInventory(Names.Guard))
             {
                 message += "\nYou pop out your mouth guard while considering that maybe there isn't a difference. Maybe it has to do with what they're made of?\n";
             }

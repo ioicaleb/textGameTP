@@ -3,6 +3,7 @@ using TPGame.Interactables;
 using TPGame.Models;
 using TPGame.Rooms;
 using TPGame.Dictionaries;
+using TPGame.Commands;
 
 namespace TPGame.Items
 {
@@ -10,23 +11,23 @@ namespace TPGame.Items
     {
         public Shovel()
         {
-            Name = "shovel";
+            Name = Names.Shovel;
             Description = "A metal shovel with a wooden shaft and a comfortable plastic grip. You haven't used it much since you planted your garden.";
         }
 
         public override void UseItem()
         {
             string message;
-            if (!((Backyard)(Collections.VerifyRoom("Backyard"))).Interactables.Contains("switch"))
+            if (!((Backyard)CollectionsHandler.CheckRoom(Names.Backyard)).Interactables.Contains(Names.BuriedSwitch))
             {
-                ((Backyard)(Collections.VerifyRoom("Backyard"))).Interactables.Add("switch");
-                ((BuriedSwitch)(Collections.VerifyInteractable("switch"))).Hidden = false;
+                ((Backyard)CollectionsHandler.CheckRoom(Names.Backyard)).Interactables.Add(Names.BuriedSwitch);
+                ((BuriedSwitch)CollectionsHandler.VerifyInteractable(Names.BuriedSwitch)).Hidden = false;
                 message = "You scoop up the loose dirt with ease. It's not long before you uncover a strange metal plate with a SWITCH covered in a plastic case.";
             }
-            else if (InputHandler.Map.CurrentLocation.Name == "Hidden Room")
+            else if (GameState.Current.CurrentLocation.Name == Names.HiddenRoom)
             {
-                message = "You unstrap your trusty shovel. With a barbaric shout, you wallop the king, bashing layer after layer from its shell. You smash until the wooden handle on your shovel cracks and splinters in two. " + InputHandler.Character.AttackKing(25);
-                Collections.HideUsedItem(Name);
+                message = "You unstrap your trusty shovel. With a barbaric shout, you wallop the king, bashing layer after layer from its shell. You smash until the wooden handle on your shovel cracks and splinters in two. " + CharacterCommand.AttackKing(25);
+                CollectionsHandler.HideUsedItem(Name);
             }
             else
             {

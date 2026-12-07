@@ -4,12 +4,9 @@ using TPGame.Models;
 
 namespace TPGame.Commands
 {
-    public class CharacterCommand
+    public static class CharacterCommand
     {
-        public Player Player = new();
-        public Enemy Lollipop = new();
-
-        public bool AttackEnemy(bool combat)
+        public static bool AttackEnemy(bool combat)
         {
             if (!combat)
             {
@@ -18,31 +15,31 @@ namespace TPGame.Commands
             }
             else
             {
-                Player.IncrementLicks();
-                int damage = Player.RollDamage(); //Rolls for chance to critical. Writes "Chomp" if critical
+                GameState.Current.Player.IncrementLicks();
+                int damage = GameState.Current.Player.RollDamage(); //Rolls for chance to critical. Writes "Chomp" if critical
                 DialogueHandler.PrintLine($"You managed to get in {damage} licks!");
-                Lollipop.Health -= damage; //Reduces enemy health
-                Player.IncrementSugar(); //Increments sugar level after every attack
+                GameState.Current.Lollipop.Health -= damage; //Reduces enemy health
+                GameState.Current.Player.IncrementSugar(); //Increments sugar level after every attack
 
-                if (Lollipop.Health < 1)
+                if (GameState.Current.Lollipop.Health < 1)
                 {
-                    Player.EatCandy(); //Writes end of battle text including sugar level and experience
+                    GameState.Current.Player.EatCandy(); //Writes end of battle text including sugar level and experience
 
 
 
-                    if (Player.GetSugar() > 99)
+                    if (GameState.Current.Player.GetSugar() > 99)
                     {
                         CommandHandler.LoseGame();
                         return false;
                     }
 
-                    Collections.VerifyRoom(
-                            Lollipop.Name switch
+                    CollectionsHandler.CheckRoom(
+                            GameState.Current.Lollipop.Name switch
                             {
-                                "Bishop" => "Garage",
-                                "Knight" => "Attic",
-                                "Rook" => "Basement",
-                                "King" => "Hidden Room",
+                                Names.Bishop => Names.Garage,
+                                Names.Knight => Names.Attic,
+                                Names.Rook => Names.Basement,
+                                Names.King => Names.HiddenRoom,
                                 _ => ""
                             })?.DefeatBoss();
                     return false;
@@ -52,51 +49,51 @@ namespace TPGame.Commands
             }
         }
 
-        public void SpawnEnemy(string roomName)
+        public static void SpawnEnemy(string roomName)
         {
-            InputHandler.Character.Lollipop = roomName switch
+            GameState.Current.Lollipop = roomName switch
             {
-                "Garage" => new Enemy("Bishop"),
-                "Attic" => new Enemy("Knight"),
-                "Basement" => new Enemy("Rook"),
-                "Hidden Room" => new Enemy("King"),
+                Names.Garage => new Enemy(Names.Bishop),
+                Names.Attic => new Enemy(Names.Knight),
+                Names.Basement => new Enemy(Names.Rook),
+                Names.HiddenRoom => new Enemy(Names.King),
                 _ => new Enemy(),
             };
             DialogueHandler.PrintLine("");
-            switch (InputHandler.Character.Lollipop.Name)
+            switch (GameState.Current.Lollipop.Name)
             {
-                case "Bishop":
-                case "Knight":
-                case "Rook":
-                    DialogueHandler.PrintLine($"Oh, no! It's the {InputHandler.Character.Lollipop.Name}!");
+                case Names.Bishop:
+                case Names.Knight:
+                case Names.Rook:
+                    DialogueHandler.PrintLine($"Oh, no! It's the {GameState.Current.Lollipop.Name}!");
                     break;
-                case "King":
+                case Names.King:
                     DialogueHandler.PrintLine($"The legends are true...", 65);
                     DialogueHandler.AddPause(300);
-                    DialogueHandler.PrintLine($"It's the {InputHandler.Character.Lollipop.Name}!", 40);
+                    DialogueHandler.PrintLine($"It's the {GameState.Current.Lollipop.Name}!", 40);
                     break;
                 default:
-                    DialogueHandler.PrintLine($"Oh, no! A" + (InputHandler.Character.Lollipop.Name == "orange" ? "n" : "") + $" {InputHandler.Character.Lollipop.Name} pop has appeared!");
+                    DialogueHandler.PrintLine($"Oh, no! A" + (GameState.Current.Lollipop.Name == "orange" ? "n" : "") + $" {GameState.Current.Lollipop.Name} pop has appeared!");
                     break;
             }
         }
 
-        public void AttackBoss(string message)
+        public static void AttackBoss(string message)
         {
             DialogueHandler.PrintLine(message);
-            InputHandler.Character.Lollipop.Health = 0;
+            GameState.Current.Lollipop.Health = 0;
         }
 
-        public string AttackKing(int damage)
+        public static string AttackKing(int damage)
         {
-            if (InputHandler.Character.Lollipop.Health >= damage)
+            if (GameState.Current.Lollipop.Health >= damage)
             {
-                InputHandler.Character.Lollipop.Health -= damage;
+                GameState.Current.Lollipop.Health -= damage;
                 return "The king still appears daunting and stoic.";
             }
             else 
             {
-                InputHandler.Character.Lollipop.Health = 0;
+                GameState.Current.Lollipop.Health = 0;
                 return "The king is nothing but a fragile shell now.";
             }
         }

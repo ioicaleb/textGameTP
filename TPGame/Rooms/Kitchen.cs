@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Rooms
 {
@@ -6,14 +7,14 @@ namespace TPGame.Rooms
     {
         public bool WaterUsed = false;
         public bool KnifeTaken = false;
+        public override string Description => "The kitchen seems disturbingly still. Your FRIDGE is silent, the SINK is dry as a bone, the CABINET doors are shut tight, and the WATER BOWL" + (WaterUsed ? " sits dry as a bone" : " is full and still") + ". Everything seems to be neatly in its place." + (KnifeTaken ? "" : "\nExcept for your utility KNIFE, which you seem to have left on the counter near the sink.");
 
         public Kitchen() : base()
         {
-            Name = "Kitchen";
+            Name = Names.Kitchen;
             EncounterChance = 0.8;
-            Description = "The kitchen seems disturbingly still. Your FRIDGE is silent, the SINK is dry as a bone, the CABINET doors are shut tight, and the WATER BOWL" + (WaterUsed ? " sits dry as a bone" : " is full and still") + ". Everything seems to be neatly in its place." + (KnifeTaken ? "" : "\nExcept for your utility KNIFE, which you seem to have left on the counter near the sink.");
-            GetItems = ["knife", "water bottle"];
-            Interactables = ["light switch", "kitchen sink", "cabinet", "fridge", "water bowl"];
+            GetItems = [Names.Knife, Names.WaterBottle];
+            Interactables = [Names.LightSwitch, Names.KitchenSink, Names.Cabinet, Names.Fridge, Names.WaterBowl];
             Image = @"
                                          /------------\                                           
                                         /**************\                                          

@@ -1,7 +1,7 @@
 ﻿using System;
-using System.ComponentModel;
 using TPGame.Handlers;
 using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -9,7 +9,7 @@ namespace TPGame.Interactables
     {
         public EndGame()
         {
-            Name = "button";
+            Name = Names.EndGame;
             Description = "A mysterious button that seems to be the only thing in the room. It's glowing softly. A sign above says \"Win Game.\"";
         }
 

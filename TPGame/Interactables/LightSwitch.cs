@@ -1,5 +1,6 @@
 ﻿using System;
 using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -7,7 +8,7 @@ namespace TPGame.Interactables
     {
         public LightSwitch() 
         {
-            Name = "light switch";
+            Name = Names.LightSwitch;
             Description = "While the light may be fine enough for you to see, you can always adjust the text and background to help see better.";
         }
 

@@ -7,7 +7,7 @@ namespace TPGame.Items
     {
         public HintList() 
         {
-            Name = "hints";
+            Name = Names.HintList;
             Description = "A list of steps of your master plan. Can be checked by typing \"Hint\" at any time.";
         }
 

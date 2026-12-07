@@ -5,28 +5,24 @@ using TPGame.Dictionaries;
 
 namespace TPGame.Commands
 {
-    public class RoomCommand
+    public static class RoomCommand
     {
-        
-        public Room CurrentLocation { get; set; } = new MasterBedroom();
-        public bool InCombat { get; set; } = false;
-
         /// <summary>
         /// Verifies that input is a valid room
         /// </summary>
         /// <param name="location"></param>
         /// <returns></returns>
-        public bool VerifyRoom(string target)
+        public static bool ConfirmRoom(string target)
         {
-            Room room = Collections.VerifyRoom(target);
+            Room room = CollectionsHandler.CheckRoom(target);
             if (room != null)
             {
-                if (room.Name == CurrentLocation.Name)
+                if (room.Name == GameState.Current.CurrentLocation.Name)
                 {
                     DialogueHandler.PrintLine("You're already there");
                     return false;
                 }
-                CurrentLocation = room;
+                GameState.Current.CurrentLocation = room;
                 return true;
             }
             DialogueHandler.PrintLine("Sorry. That's not a place you can go right now.");
@@ -37,21 +33,21 @@ namespace TPGame.Commands
         /// Changes the current location and displays room information
         /// </summary>
         /// <param name="place"></param>
-        public bool ChangeRoom(string target)
+        public static bool ChangeRoom(string target)
         {
-            if (InCombat)
+            if (GameState.Current.InCombat)
             {
                 if (!UserInput.GetBool("Do you want to flee combat? (Y/N) "))
                 {
                     return false;
                 }
             }
-            if (VerifyRoom(target))
+            if (ConfirmRoom(target))
             {
-                DialogueHandler.PrintCentered($"{CurrentLocation.Image}");
-                DialogueHandler.PrintLine($"You are now in the {CurrentLocation.Name}");
-                DialogueHandler.PrintLine($"{CurrentLocation.Description}");
-                InCombat = CurrentLocation.RollEncounter(); //Rolls to see if a combat encounter begins
+                DialogueHandler.PrintCentered($"{GameState.Current.CurrentLocation.Image}");
+                DialogueHandler.PrintLine($"You are now in the {GameState.Current.CurrentLocation.Name}");
+                DialogueHandler.PrintLine($"{GameState.Current.CurrentLocation.Description}");
+                GameState.Current.InCombat = GameState.Current.CurrentLocation.RollEncounter(); //Rolls to see if a combat encounter begins
                 return true;
             }
             else
@@ -60,29 +56,27 @@ namespace TPGame.Commands
             }
         }
 
-        public bool CheckCombat() => InCombat;
-
-        public void SearchRoom()
+        public static void SearchRoom()
         {
-            if (CurrentLocation.Name == "Pantry")
+            if (GameState.Current.CurrentLocation.Name == Names.Pantry)
             {
-                if (InCombat)
+                if (GameState.Current.InCombat)
                 {
                     DialogueHandler.PrintLine("You've already got trouble. Take it one at a time, cowboy.");
                 }
                 else
                 {
-                    InCombat = true;
-                    InputHandler.Character.SpawnEnemy(CurrentLocation.Name);
+                    GameState.Current.InCombat = true;
+                    CharacterCommand.SpawnEnemy(GameState.Current.CurrentLocation.Name);
                 }
             }
             else
             {
-                foreach (string i in CurrentLocation.Interactables)
+                foreach (string i in GameState.Current.CurrentLocation.Interactables)
                 {
                     DialogueHandler.PrintLine(i);
                 }
-                if (CurrentLocation.Interactables.Count < 1)
+                if (GameState.Current.CurrentLocation.Interactables.Count < 1)
                 {
                     DialogueHandler.PrintLine("There's nothing you can interact with here. Try using your TOOL BELT to see if there is an item you can USE here.");
                 }

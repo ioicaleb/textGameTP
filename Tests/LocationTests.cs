@@ -1,18 +1,22 @@
-﻿using TPGame;
-
+﻿using TPGame.Models;
+using TPGame.Handlers;
+using TPGame.Commands;
+using TPGame;
+    
 namespace Tests
 {
     [TestClass]
+    [DoNotParallelize]
     public class LocationTests
     {
         [TestMethod]
         public void CanCreateMap()
         {
             //Arrange
-            RoomCommand rc = new RoomCommand();
+            GameState.NewGame();
 
             //Act
-            List<Room> result = rc.Map.MapList;
+            List<Room> result = GameState.Current.Rooms;
 
             //Assert
             Assert.IsNotNull(result);
@@ -22,32 +26,33 @@ namespace Tests
         public void CanConvertLocationToString()
         {
             //Arrange
-            RoomCommand rc = new RoomCommand();
+            GameState.NewGame();
             string location = "bathroom";
 
             //Act
-            //Map.MapList = Map.CreateMap();
-            Room result = rc.CheckInput(location);
+            Room result = CollectionsHandler.CheckRoom(location);
 
             //Assert
-            Assert.IsNotNull(rc.Map.MapList);
             Assert.AreEqual("Bathroom", result.Name);
         }
 
         [TestMethod]
-        [DataRow(10.0, true)]
+        [DataRow(1.0, true)]
         [DataRow(0.0, false)]
         public void EncounterChecksCorrectly(double num, bool expected)
         {
             //Arrange
-            RoomCommand rc = new RoomCommand { CurrentLocation = new Room { EncounterChance = num } };
-            Room Map = new Room();
+            GameState.NewGame();
+            DialogueHandler.SkipDelays = true;
+            Room testRoom = new()
+            {
+                EncounterChance = num
+            };
 
             //Act
-            bool result = Map.RollEncounter(rc.CurrentLocation);
+            bool result = testRoom.RollEncounter();
 
             //Assert
-            Assert.IsNotNull(Map.MapList);
             Assert.AreEqual(expected, result);
         }
 
@@ -55,38 +60,34 @@ namespace Tests
         public void CurrentLocationChanges()
         {
             //Arrange
-            RoomCommand rc = new RoomCommand();
+            GameState.NewGame();
             string location = "bathroom";
-
-            //Act
-            rc.CurrentLocation = rc.CheckInput(location);
+            DialogueHandler.SkipDelays = true;
 
             //Assert
-            Assert.IsNotNull(rc.Map.MapList);
-            Assert.AreEqual("Bathroom", rc.CurrentLocation.Name);
-            Assert.AreNotEqual("Master Bedroom", rc.CurrentLocation.Name);
+            Assert.IsTrue(RoomCommand.ChangeRoom(location));
         }
 
         [TestMethod]
         public void CurrentLocationStartsinMB()
         {
             //Arrange
-            RoomCommand rc = new RoomCommand();
-            Room place = null;
+            GameState.NewGame();
+            Room? place = null;
 
             //Act
-            foreach (Room item in rc.Map.MapList)
+            foreach (Room room in GameState.Current.Rooms)
             {
-                if (item.Name == rc.CurrentLocation.Name)
+                if (room.Name == GameState.Current.CurrentLocation.Name)
                 {
-                    place = item;
+                    place = room;
                 }
             }
 
 
             //Assert
-            Assert.IsNotNull(rc.Map.MapList);
-            Assert.AreEqual("Master Bedroom", place.Name);
+            Assert.AreEqual("Master Bedroom", place?.Name);
+            Assert.AreSame(CollectionsHandler.CheckRoom("Master Bedroom"), GameState.Current.CurrentLocation);
         }
     }
 }

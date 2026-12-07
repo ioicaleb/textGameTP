@@ -1,6 +1,7 @@
 ﻿using TPGame.Handlers;
 using TPGame.Dictionaries;
 using TPGame.Models;
+using TPGame.Commands;
 
 namespace TPGame.Items
 {
@@ -8,7 +9,7 @@ namespace TPGame.Items
     {
         public WaterBottle()
         {
-            Name = "water bottle";
+            Name = Names.WaterBottle;
             Description = "A tall, large, green water bottle you stored for an emergency like this.";
         }
 
@@ -24,7 +25,7 @@ namespace TPGame.Items
             string message;
             if (WaterLevel > 0)
             {
-                int sugar = InputHandler.Character.Player.GetSugar();
+                int sugar = GameState.Current.Player.GetSugar();
                 if (sugar > 0)
                 {
                     if (WaterLevel > sugar)
@@ -37,11 +38,11 @@ namespace TPGame.Items
                         sugar -= WaterLevel;
                         WaterLevel = 0;
                     }
-                    InputHandler.Character.Player.SetSugar(sugar);
+                    GameState.Current.Player.SetSugar(sugar);
                     DialogueHandler.PrintLine("Your hands shake from the sugar as you press the bottle to your lips. With a heave, you throw back your head as the water rushes down your throat. " +
                         "You feel the water absorbing the sugar and easing your shakes. You're not sure if that's how it works, but this has been a slightly unorthodox day already.");
                     DialogueHandler.PrintLine(sugar > 0 ? $"Your sugar level is now {sugar}%." : "You're now feeling sugar-free.");
-                    message = (WaterLevel > 0 ? $"The bottle still has some water left, about {WaterLevel}%." : "The bottle is now empty.");
+                    message = WaterLevel > 0 ? $"The bottle still has some water left, about {WaterLevel}%." : "The bottle is now empty.";
                 }
                 else
                 {
@@ -52,10 +53,10 @@ namespace TPGame.Items
             {
                 message = "The bottle is empty. No matter how hard you try, you can't get so much as a drop.";
             }
-            if (InputHandler.Map.CurrentLocation.Name == "Hidden Room" && WaterLevel > 0)
+            if (GameState.Current.CurrentLocation.Name == Names.HiddenRoom && WaterLevel > 0)
             {
-                message = "Knowing this is your last chance to use it, you spray all of your remaining water over the king. The powerful spray wears down his thick outer shell. " + InputHandler.Character.AttackKing(WaterLevel);
-                Collections.HideUsedItem(Name);
+                message = "Knowing this is your last chance to use it, you spray all of your remaining water over the king. The powerful spray wears down his thick outer shell. " + CharacterCommand.AttackKing(WaterLevel);
+                CollectionsHandler.HideUsedItem(Name);
             }
             base.UseItem(message);
         }

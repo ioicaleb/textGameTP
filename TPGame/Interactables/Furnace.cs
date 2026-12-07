@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public Furnace() 
         {
-            Name = "furnace";
+            Name = Names.Furnace;
             Description = "A decently new furnace. You've never had any problems with it.";
         }
 

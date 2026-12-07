@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Rooms
 {
@@ -6,11 +7,11 @@ namespace TPGame.Rooms
     {
         public Office() : base()
         {
-            Name = "Office";
+            Name = Names.Office;
             EncounterChance = 0.4;
             Description = "Small but cozy, you always feel at peace in your office. Your COMPUTER sits on a mahogany DESK.";
-            GetItems = ["batteries", "hints"];
-            Interactables = ["light switch", "desk", "computer"];
+            GetItems = [Names.Batteries, Names.HintList];
+            Interactables = [Names.LightSwitch, Names.Desk, Names.Computer];
             Image = @"                                          
                                  ----------------------                                                   
                                  |####################|                                                   

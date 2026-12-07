@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using TPGame.Commands;
+﻿using TPGame.Commands;
 using TPGame.Models;
 using TPGame.Dictionaries;
 
@@ -7,8 +6,6 @@ namespace TPGame.Handlers
 {
     public static class InputHandler
     {
-        public readonly static RoomCommand Map = new();
-        public readonly static CharacterCommand Character = new();
 
         /// <summary>
         /// Checks action and redirects to appropriate command
@@ -19,31 +16,35 @@ namespace TPGame.Handlers
             switch (action.Command)
             {
                 case "lick":
-                    Map.InCombat = Character.AttackEnemy(Map.InCombat);
+                    GameState.Current.InCombat = CharacterCommand.AttackEnemy(GameState.Current.InCombat);
                     break;
                 case "move":
-                    if (Map.ChangeRoom(action.Target) && Map.InCombat && !Map.CurrentLocation.BossDefeated)
+                    while(action.Target == "" || action.Target == null)
                     {
-                        Character.SpawnEnemy(Map.CurrentLocation.Name);
+                        action.Target = UserInput.GetString("Please specify a room to move to.");
+                    }
+                    if (RoomCommand.ChangeRoom(action.Target) && GameState.Current.InCombat && !GameState.Current.CurrentLocation.BossDefeated)
+                    {
+                        CharacterCommand.SpawnEnemy(GameState.Current.CurrentLocation.Name);
                     }
                     break;
                 case "map":
-                    Collections.ListRooms();
+                    CollectionsHandler.ListRooms();
                     break;
                 case "check":
                     StuffCommand.CheckItem(action.Target);
                     break;
                 case "open":
                 case "use":
-                    StuffCommand.UseItem(action.Target, Map.CurrentLocation);
+                    StuffCommand.UseItem(action.Target, GameState.Current.CurrentLocation);
                     break;
                 case "take":
                 case "grab":
                 case "get":
-                    StuffCommand.GetItem(action.Target, Map.CurrentLocation);
+                    StuffCommand.GetItem(action.Target, GameState.Current.CurrentLocation);
                     break;
                 case "help":
-                    Collections.ListInputs();
+                    CollectionsHandler.ListInputs();
                     break;
                 case "hint":
                     Hints.DisplayHints();
@@ -52,9 +53,9 @@ namespace TPGame.Handlers
                     CommandHandler.QuitGame();
                     break;
                 case "search":
-                    if (action.Target == "" || Collections.VerifyRoom(char.ToUpper(action.Target[0]) + action.Target.Substring(1)) != null)
+                    if (action.Target == "" || action.Target == null || CollectionsHandler.VerifyRoom(char.ToUpper(action.Target[0]) + action.Target.Substring(1)))
                     {
-                        Map.SearchRoom();
+                        RoomCommand.SearchRoom();
                     }
                     else
                     {
@@ -62,13 +63,8 @@ namespace TPGame.Handlers
                     }
                     break;
                 case "sugar":
-                    DialogueHandler.PrintLine($"Your sugar level is currently {Character.Player.GetSugar()}%");
+                    DialogueHandler.PrintLine($"Your sugar level is currently {GameState.Current.Player.GetSugar()}%");
                     break;
-#if DEBUG
-                case "gimme":
-                    Cheat.PlayGameForMe();
-                    break;
-#endif
                 default: //Handles unrecognized inputs
                     DialogueHandler.PrintLine("Sorry. I didn't catch that. Please try again.");
                     break;
@@ -77,12 +73,16 @@ namespace TPGame.Handlers
 
         public static void EnterRoom(string roomName)
         {
-            DialogueHandler.PrintCentered(Map.CurrentLocation.Image);
-            DialogueHandler.PrintLine(Map.CurrentLocation.Description);
-            Character.SpawnEnemy(roomName);
-            Map.InCombat = true;
+            DialogueHandler.PrintCentered(GameState.Current.CurrentLocation.Image);
+            DialogueHandler.PrintLine(GameState.Current.CurrentLocation.Description);
+            CharacterCommand.SpawnEnemy(roomName);
+            GameState.Current.InCombat = true;
         }
 
-        public static string GetCurrentLocation() => Map.CurrentLocation.Name;
+        public static void CreateSendAction(string[] input)
+        {
+            InputAction action = new(input);
+            HandleAction(action);
+        }
     }
 }

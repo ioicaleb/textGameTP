@@ -15,11 +15,11 @@ namespace TPGame.Commands
         public static void CheckItem(string target)
         {
             target ??= UserInput.GetString("What item do you want to check?");
-            Item item = Collections.CheckInventory(target);
+            Item item = CollectionsHandler.CheckInventory(target);
             if (item != null)
             {
                 DialogueHandler.PrintLine(item.Description);
-                if (item.Name == "water bottle")
+                if (item.Name == Names.WaterBottle)
                 {
                     DialogueHandler.PrintLine(((WaterBottle)item).WaterLevel > 0 ? $"You estimate that it has enough water to reduce your sugar level by about {((WaterBottle)item).WaterLevel}%" : "The bottle is empty. You should see if there's any water around.");
 
@@ -27,16 +27,9 @@ namespace TPGame.Commands
             }
             else
             {
-                if (target == "bed")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower().Split(" ")[0] + " " + target;
-                }
-                if (target == "sink")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower() + " " + target;
-                }
-                Interactable interactable = Collections.VerifyInteractable(target);
-                if (interactable != null && InputHandler.Map.CurrentLocation.Interactables.Contains(target))
+                target = HandleBedAndSink(target);
+                Interactable interactable = CollectionsHandler.VerifyInteractable(target);
+                if (interactable != null && GameState.Current.CurrentLocation.Interactables.Contains(target))
                 {
                     DialogueHandler.PrintLine(interactable.Description);
                 }
@@ -55,20 +48,23 @@ namespace TPGame.Commands
         public static void UseItem(string target, Room currentLocation)
         {
             target ??= UserInput.GetString("What item do you want to use?");
-            Item item = Collections.CheckInventory(target);
+            Item item = CollectionsHandler.CheckInventory(target);
             if (item != null)
             {
                 if (currentLocation.UsableItems.Contains(target) && !item.Hide)
                 {
                     item.UseItem();
                 }
-                else if ((InputHandler.Map.CurrentLocation.Name == "Garage" && ((Garage)InputHandler.Map.CurrentLocation).Locked) || (InputHandler.Map.CurrentLocation.Name == "Attic" && ((Attic)InputHandler.Map.CurrentLocation).Locked))
+                else if (GameState.Current.CurrentLocation.Locked)
                 {
-                    DialogueHandler.PrintLine("You need to get in the room first.");
-                }
-                else if (InputHandler.Map.CurrentLocation.Name == "Basement" && ((Basement)InputHandler.Map.CurrentLocation).IsDark)
-                {
-                    DialogueHandler.PrintLine("It's too dark to see anything. You need to find a light source.");
+                    if (GameState.Current.CurrentLocation.Name == Names.Basement)
+                    {
+                        DialogueHandler.PrintLine("It's too dark to see anything. You need to find a light source.");
+                    }
+                    else
+                    {
+                        DialogueHandler.PrintLine("You need to get in the room first.");
+                    }
                 }
                 else
                 {
@@ -77,15 +73,8 @@ namespace TPGame.Commands
             }
             else
             {
-                if (target == "bed")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower().Split(" ")[0] + " " + target;
-                }
-                if (target == "sink")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower() + " " + target;
-                }
-                Interactable interactable = Collections.VerifyInteractable(target);
+                target = HandleBedAndSink(target);
+                Interactable interactable = CollectionsHandler.VerifyInteractable(target);
                 if (interactable != null)
                 {
                     if (currentLocation.Interactables.Contains(target))
@@ -112,17 +101,17 @@ namespace TPGame.Commands
         public static void GetItem(string target, Room currentLocation)
         {
             target ??= UserInput.GetString("What item do you want to take?");
-            Item item = Collections.VerifyItem(target);
+            Item item = CollectionsHandler.VerifyItem(target);
             if (item != null)
             {
                 if (currentLocation.GetItems.Contains(item.Name))
                 {
-                    if (!Collections.VerifyInventory("tool belt"))
+                    if (!CollectionsHandler.VerifyInventory(Names.ToolBelt))
                     {
-                        if (item.Name == "tool belt" || (item.Name == "hints" && !Collections.VerifyInventory("hints")))
+                        if (item.Name == Names.ToolBelt || (item.Name == Names.HintList && !CollectionsHandler.VerifyInventory(Names.HintList)))
                         {
                             item.GetItem();
-                            Collections.AddInventory(item);
+                            CollectionsHandler.AddInventory(item);
                             currentLocation.GetItems.Remove(item.Name);
                         }
                         else
@@ -133,29 +122,32 @@ namespace TPGame.Commands
                     }
                     else
                     {
-                        if (item.Name == "hints" && Collections.VerifyInventory("hints"))
+                        if (item.Name == Names.HintList && CollectionsHandler.VerifyInventory(Names.HintList))
                         {
                             DialogueHandler.PrintLine("You already have all of the help I can give you. If you forget the commands, use HELP. If you just wanted one hint, just type HINT. No need for USE or CHECK.");
                         }
                         else
                         {
                             item.GetItem();
-                            Collections.AddInventory(item);
+                            CollectionsHandler.AddInventory(item);
                             currentLocation.GetItems.Remove(item.Name);
                         }
                     }
                 }
-                else if (Collections.VerifyInventory(item.Name))
+                else if (CollectionsHandler.VerifyInventory(item.Name))
                 {
                     DialogueHandler.PrintLine($"You already have {(item.Name.EndsWith('s') ? "" : "a ")}{item.Name}.");
                 }
-                else if ((InputHandler.Map.CurrentLocation.Name == "Garage" && ((Garage)InputHandler.Map.CurrentLocation).Locked) || (InputHandler.Map.CurrentLocation.Name == "Attic" && ((Attic)InputHandler.Map.CurrentLocation).Locked))
+                else if (GameState.Current.CurrentLocation.Locked)
                 {
-                    DialogueHandler.PrintLine("You need to get in the room first.");
-                }
-                else if (InputHandler.Map.CurrentLocation.Name == "Basement" && ((Basement)InputHandler.Map.CurrentLocation).IsDark)
-                {
-                    DialogueHandler.PrintLine("It's too dark to see anything. You need to find a light source.");
+                    if(GameState.Current.CurrentLocation.Name == Names.Basement)
+                    {
+                        DialogueHandler.PrintLine("It's too dark to see anything. You need to find a light source.");
+                    }
+                    else
+                    {
+                        DialogueHandler.PrintLine("You need to get in the room first.");
+                    } 
                 }
                 else
                 {
@@ -164,25 +156,18 @@ namespace TPGame.Commands
             }
             else
             {
-                if (target == "bed")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower().Split(" ")[0] + " " + target;
-                }
-                if (target == "sink")
-                {
-                    target = InputHandler.Map.CurrentLocation.Name.ToLower() + " " + target;
-                }
-                Interactable interactable = Collections.VerifyInteractable(target);
+                target = HandleBedAndSink(target);                
+                Interactable interactable = CollectionsHandler.VerifyInteractable(target);
                 if (interactable != null)
                 {
                     string message = interactable.Name switch
                     {
-                        "towel" => "It's sweaty and gross. Just leave it here to dry.",
-                        "candles" => "You think about grabbing them, but then you'd have to reset them, and, if you burn one, they'll be uneven. It's just not worth it.",
-                        "chair" => "There's weirdly no strap on your tool belt for the chair. You can fit some wild items on your belt so this must mean that you don't need it for the plan.",
-                        "home gym" => "If you take it out of here, it will just sit around wherever you move it to until you eventually bring it back. Best to just leave it.",
-                        "sander" => "It's been through enough taking out the bishop. It doesn't seem like it would do much more from here anyway.",
-                        "chest" => "You can't even open it yet. Best to just leave it be.",
+                        Names.Towel => "It's sweaty and gross. Just leave it here to dry.",
+                        Names.Candles => "You think about grabbing them, but then you'd have to reset them, and, if you burn one, they'll be uneven. It's just not worth it.",
+                        Names.Chair => "There's weirdly no strap on your tool belt for the chair. You can fit some wild items on your belt so this must mean that you don't need it for the plan.",
+                        Names.HomeGym => "If you take it out of here, it will just sit around wherever you move it to until you eventually bring it back. Best to just leave it.",
+                        Names.Sander => "It's been through enough taking out the bishop. It doesn't seem like it would do much more from here anyway.",
+                        Names.Chest => "You can't even open it yet. Best to just leave it be.",
                         _ => $"You can't take the {interactable.Name} with you."
                     };
                     DialogueHandler.PrintLine(message);
@@ -192,6 +177,19 @@ namespace TPGame.Commands
                     DialogueHandler.PrintLine($"The {currentLocation.Name.ToLower()} doesn't have {(target.EndsWith('s') ? "any" : "a")} {target.ToLower()}.");
                 }
             }
+        }
+
+        private static string HandleBedAndSink(string target)
+        {
+            if (target == "bed")
+                {
+                    target = GameState.Current.CurrentLocation.Name.ToLower().Split(" ")[0] + " " + target;
+                }
+                if (target == Names.Sink)
+                {
+                    target = GameState.Current.CurrentLocation.Name.ToLower() + " " + target;
+                }
+            return target;
         }
     }
 }

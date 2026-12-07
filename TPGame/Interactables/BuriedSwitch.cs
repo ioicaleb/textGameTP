@@ -1,5 +1,6 @@
 ﻿using TPGame.Models;
 using TPGame.Dictionaries;
+using TPGame.Handlers;
 
 namespace TPGame.Interactables
 {
@@ -7,7 +8,7 @@ namespace TPGame.Interactables
     {
         public BuriedSwitch()
         {
-            Name = "switch";
+            Name = Names.BuriedSwitch;
             Description = "A metal plate with a blinking switch under a plastic plate. Where did this come from and what was it hiding?";
         }
 
@@ -19,7 +20,7 @@ namespace TPGame.Interactables
             string message;
             if (!Hidden && !On)
             {
-                Collections.AddHiddenRoom();
+                CollectionsHandler.AddHiddenRoom();
                 message = "You lift the plastic cover and flick the switch. You hear a loud rumbling noise. Something has changed.";
                 On = true;
             }

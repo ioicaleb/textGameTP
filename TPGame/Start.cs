@@ -6,8 +6,7 @@ namespace TPGame
     {
         public static void Main()
         {
-            GameState GameState = new();
-            GameState.StartGame();
+            CommandHandler.StartGame();
         }
     }
 }

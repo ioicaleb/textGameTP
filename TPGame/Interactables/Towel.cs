@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public Towel()
         {
-            Name = "towel";
+            Name = Names.Towel;
             Description = "A solid blue towel that has slightly faded from being washed too many times. You still remember the day you bought it. Though its color is fading, the feel still can't be beat.";
         }
 

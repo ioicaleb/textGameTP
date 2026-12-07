@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Rooms
 {
@@ -6,11 +7,11 @@ namespace TPGame.Rooms
     {
         public LivingRoom() : base()
         {
-            Name = "Living Room";
+            Name = Names.LivingRoom;
             EncounterChance = 0.6;
             Description = "The COUCH in your living room looks like lollipops have been jumping on it. The television has been knocked off of the entertainment stand. Your mail is scattered all across your coffee table, which is suspiciously missing your remotes.";
-            GetItems = ["key", "mints"];
-            Interactables = ["light switch", "couch"];
+            GetItems = [Names.Key, Names.Mints];
+            Interactables = [Names.LightSwitch, Names.Couch];
             Image = @"
                /,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\               
              /,,,..................................................................,,,\              

@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -8,13 +9,13 @@ namespace TPGame.Interactables
         {
             switch (roomName)
             {
-                case "Master Bedroom":
-                    Name = "master bed";
+                case Names.MasterBedroom:
+                    Name = Names.MasterBed;
                     Description = "A cozy king-sized bed. You like your mattress firm and your pillows soft.\n" +
                         "When you're done battling lollipops, you should probably change the sheets. Clean, fresh sheets would be a nice way to celebrate.";
                     break;
-                case "Guest Bedroom":
-                    Name = "guest bed";
+                case Names.GuestBedroom:
+                    Name = Names.GuestBed;
                     Description = "A modest full-sized bed. The sheets and cover are a light gray and recently changed after your family recently visited.";
                     break;
                 default:

@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public Fridge() 
         {
-            Name = "fridge";
+            Name = Names.Fridge;
             Description = "A large metallic fridge/freezer combo. The power to the fridge seems to be off. You should investigate this later, but it would be better to leave it alone until the power returns.";
         }
 

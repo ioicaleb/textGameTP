@@ -1,6 +1,7 @@
-﻿using TPGame.Commands;
-using TPGame.Handlers;
+﻿using TPGame.Handlers;
 using TPGame.Models;
+using TPGame.Dictionaries;
+using TPGame.Commands;
 
 namespace TPGame.Interactables
 {
@@ -8,7 +9,7 @@ namespace TPGame.Interactables
     {
         public MilkCrates() 
         {
-            Name = "milk crates";
+            Name = Names.MilkCrates;
             Description = "Plastic crates that were left here by the previous owner. You constantly debate back and forth about getting rid of them but worry they might be useful one day.";
         }
 
@@ -18,9 +19,9 @@ namespace TPGame.Interactables
         /// </summary>
         public override void UseInteractable()
         {
-            if (InputHandler.Character.Lollipop.Name == "Rook" && InputHandler.Character.Lollipop.Health > 0)
+            if (GameState.Current.Lollipop.Name == Names.Rook && GameState.Current.Lollipop.Health > 0)
             {
-                InputHandler.Character.AttackBoss("You grab one of the milk crates and vault from one to a stack of two and leap toward the rook. With a thunderous force, you smash into its thick candy shell, thinning it significantly.");
+                CharacterCommand.AttackBoss("You grab one of the milk crates and vault from one to a stack of two and leap toward the rook. With a thunderous force, you smash into its thick candy shell, thinning it significantly.");
             }
             else
             {

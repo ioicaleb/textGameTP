@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public Bathtub()
         {
-            Name = "bathtub";
+            Name = Names.Bathtub;
             Description = "A large, white bathtub. Your shower liner is getting near needing replaced and your shampoo is a little low.";
         }
 

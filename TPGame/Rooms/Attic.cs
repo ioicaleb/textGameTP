@@ -1,5 +1,6 @@
 ﻿using TPGame.Handlers;
 using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Rooms
 {
@@ -7,10 +8,11 @@ namespace TPGame.Rooms
     {
         public Attic()
         {
-            Name = "Attic";
+            Name = Names.Attic;
             EncounterChance = 0.5;
             Description = "The attic hatch is open but out of reach. You see where you could hook a LADDER if you had one.";
-            Interactables = ["light switch"];
+            Interactables = [Names.LightSwitch];
+            Locked = true;
             AddUsableItems();
         }
 
@@ -19,10 +21,8 @@ namespace TPGame.Rooms
         /// </summary>
         private void AddUsableItems() 
         {
-            UsableItems.Add("ladder");
+            UsableItems.Add(Names.Ladder);
         }
-
-        public bool Locked = true;
 
         /// <summary>
         /// Adds description, image, interactables, and items as well as moving player to room to spawn boss
@@ -52,8 +52,8 @@ namespace TPGame.Rooms
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
     &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&   
     &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&";
-            UsableItems.Remove("ladder");
-            Interactables.Add("home gym");
+            UsableItems.Remove(Names.Ladder);
+            Interactables.Add(Names.HomeGym);
             Locked = false;
             InputHandler.EnterRoom(Name);
         }
@@ -72,8 +72,8 @@ namespace TPGame.Rooms
             string message = "You see the small gilded CHEST your grandmother bequeathed you, just as you left it.\nYour camping LANTERN rests on some boxes of Halloween decorations.";
             DialogueHandler.PrintLine(message);
             Description += " " + message;
-            GetItems.Add("lantern");
-            Interactables.Add("chest");
+            GetItems.Add(Names.CampingLantern);
+            Interactables.Add(Names.Chest);
             BossDefeated = true;
         }
     }

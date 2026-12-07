@@ -8,7 +8,7 @@ namespace TPGame.Items
     {
         public ToolBelt()
         {
-            Name = "tool belt";
+            Name = Names.ToolBelt;
             Description = "A modified utility belt prepared to hold any items you find that seem useful, no matter how impractically sized.";
         }
 
@@ -24,7 +24,7 @@ namespace TPGame.Items
         public override void UseItem()
         {
             DialogueHandler.PrintLine("You look at your belt to see what all you've collected.");
-            Collections.ListInventory();
+            CollectionsHandler.ListInventory();
         }
     }
 }

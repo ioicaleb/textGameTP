@@ -1,4 +1,5 @@
 ﻿using TPGame.Models;
+using TPGame.Dictionaries;
 
 namespace TPGame.Interactables
 {
@@ -6,7 +7,7 @@ namespace TPGame.Interactables
     {
         public LawnMower() 
         {
-            Name = "lawnmower";
+            Name = Names.LawnMower;
             Description = "An older push mower you got from your grandfather after he repaired it. It runs reliably but it doesn't have any gas right now. You could siphon from the car but then you wouldn't be able to go get more gas.";
         }
 

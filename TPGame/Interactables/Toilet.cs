@@ -6,12 +6,11 @@ using TPGame.Dictionaries;
 namespace TPGame.Interactables
 {
     public class Toilet : Interactable
-    {
+    {       
         public Toilet() 
         {
-            Name = "toilet";
-            Description = "A small white toilet. You've been thinking about getting a bidet for it but haven't taken the plunge yet." +
-                (WaterLevel > 0 ? "\nThe bowl has some water in it." : "");
+            Name = Names.Toilet;
+            Description = "A small white toilet. You've been thinking about getting a bidet for it but haven't taken the plunge yet.\nThe bowl has some water in it.";
         }
 
         private int WaterLevel = 50;
@@ -19,13 +18,14 @@ namespace TPGame.Interactables
         public override void UseInteractable()
         {
             string message;
-            if (Collections.VerifyInventory("water bottle") && WaterLevel > 0)
+            if (CollectionsHandler.VerifyInventory(Names.WaterBottle) && WaterLevel > 0)
             {
-                ((WaterBottle)Collections.CheckInventory("water bottle")).AddWater(WaterLevel);
+                ((WaterBottle)CollectionsHandler.CheckInventory(Names.WaterBottle)).AddWater(WaterLevel);
                 WaterLevel = 0;
                 DialogueHandler.PrintLine("You kneel down and inspect the bowl intensely. Desperate times...");
                 DialogueHandler.AddPause(300);
                 message = "You decide that you cleaned it recently enough and scoop up as much water as you can manage.";
+                Description = Description.Split("\n")[0];
             }
             else if (WaterLevel == 0)
             {

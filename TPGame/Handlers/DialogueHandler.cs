@@ -4,6 +4,8 @@ namespace TPGame.Handlers
 {
     public static class DialogueHandler
     {
+        public static bool SkipDelays { get; set; } = false;
+
         /// <summary>
         /// Displays text narrating start of game
         /// </summary>
@@ -23,6 +25,7 @@ namespace TPGame.Handlers
         /// <param name="delay"># of milliseconds between each letter</param>
         public static void PrintLine(string text, int delay = 20)
         {
+            delay = SkipDelays ? 0 : delay;
             foreach (char c in text)
             {
                 Console.Write(c);
@@ -48,6 +51,7 @@ namespace TPGame.Handlers
         /// <param name="delay"># of milliseconds between each letter</param>
         public static void Print(string text, int delay = 20) //Causes text to be written at a delay simulating a typewriter effect
         {
+            delay = SkipDelays ? 0 : delay;
             foreach (char c in text)
             {
                 Console.Write(c);
@@ -61,6 +65,7 @@ namespace TPGame.Handlers
         /// <param name="delay"># of milliseconds to wait</param>
         public static void AddPause(int delay = 100)
         {
+            delay = SkipDelays ? 0 : delay;
             System.Threading.Thread.Sleep(delay);
         }
 

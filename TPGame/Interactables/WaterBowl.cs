@@ -10,8 +10,8 @@ namespace TPGame.Interactables
     {
         public WaterBowl()
         {
-            Name = "water bowl";
-            Description = "A small bowl with \"Domino\" across the front. The water dish glistens with fresh water. You don't have any pets which gives you pause but that seems like an issue for another time.";
+            Name = Names.WaterBowl;
+            Description = "A small bowl with \"Domino\" across the front. The water dish glistens with fresh water. You don't have any pets which gives you pause, but that seems like an issue for another time.";
         }
 
         private int WaterLevel = 50;
@@ -21,10 +21,10 @@ namespace TPGame.Interactables
         public override void UseInteractable()
         {
             string message;
-            if (Collections.VerifyInventory("water bottle") && !Used())
+            if (CollectionsHandler.VerifyInventory(Names.WaterBottle) && !Used())
             {
-                ((WaterBottle)Collections.CheckInventory("water bottle")).AddWater(WaterLevel);
-                ((Kitchen)Collections.VerifyRoom("Kitchen")).WaterUsed = true;
+                ((WaterBottle)CollectionsHandler.CheckInventory(Names.WaterBottle)).AddWater(WaterLevel);
+                ((Kitchen)CollectionsHandler.CheckRoom(Names.Kitchen)).WaterUsed = true;
                 WaterLevel = 0;
                 DialogueHandler.PrintLine("You kneel down and inspect the water briefly. Desperate times...");
                 DialogueHandler.AddPause(300);

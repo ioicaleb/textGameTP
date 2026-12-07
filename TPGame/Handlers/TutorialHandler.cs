@@ -22,7 +22,7 @@ namespace TPGame.Handlers
             while (!stepComplete)
             {
                 practiceIA = UserInput.GetAction("Go ahead try it: ");
-                if (practiceIA.Command.ToLower() == "move" && practiceIA.Target.ToLower() == "master bedroom")
+                if (practiceIA.Target != null && practiceIA.Command.Equals("move", StringComparison.CurrentCultureIgnoreCase) && practiceIA.Target.Equals("master bedroom", StringComparison.CurrentCultureIgnoreCase))
                 {
                     InputHandler.HandleAction(practiceIA);
                     stepComplete = true;
@@ -38,7 +38,7 @@ namespace TPGame.Handlers
             while (!stepComplete)
             {
                 practiceIA = UserInput.GetAction("Go ahead try it: ");
-                if (practiceIA.Command.ToLower() == "search")
+                if (practiceIA.Command.Equals("search", StringComparison.CurrentCultureIgnoreCase))
                 {
                     InputHandler.HandleAction(practiceIA);
                     stepComplete = true;
@@ -53,7 +53,7 @@ namespace TPGame.Handlers
             while (!stepComplete)
             {
                 practiceIA = UserInput.GetAction("Go ahead try it: ");
-                if (practiceIA.Command.ToLower() == "use" && practiceIA.Target.ToLower() == "closet")
+                if (practiceIA.Target != null && practiceIA.Command.Equals("use", StringComparison.CurrentCultureIgnoreCase) && practiceIA.Target.Equals(Names.Closet, StringComparison.CurrentCultureIgnoreCase))
                 {
                     InputHandler.HandleAction(practiceIA);
                     stepComplete = true;
@@ -68,7 +68,7 @@ namespace TPGame.Handlers
             while (!stepComplete)
             {
                 practiceIA = UserInput.GetAction("Go ahead try it: ");
-                if (practiceIA.Command.ToLower() == "get" && practiceIA.Target.ToLower() == "tool belt")
+                if (practiceIA.Target != null && practiceIA.Command.Equals("get", StringComparison.CurrentCultureIgnoreCase) && practiceIA.Target.Equals(Names.ToolBelt, StringComparison.CurrentCultureIgnoreCase))
                 {
                     InputHandler.HandleAction(practiceIA);
                     stepComplete = true;
@@ -89,15 +89,15 @@ namespace TPGame.Handlers
 
         private void SetRoomForTutorial()
         {
-            InputHandler.Map.CurrentLocation = new Room();
-            Collections.VerifyRoom("Master Bedroom").EncounterChance = 0;
-            Collections.VerifyRoom("Master Bedroom").Description = "You are in the Master Bedroom. Wrappers are strewn across the floor and the BED is unmade. The CLOSET door is slightly ajar.";
+            GameState.Current.CurrentLocation = new Room();
+            CollectionsHandler.CheckRoom(Names.MasterBedroom).EncounterChance = 0;
+            CollectionsHandler.CheckRoom(Names.MasterBedroom).Description = "You are in the Master Bedroom. Wrappers are strewn across the floor and the BED is unmade. The CLOSET door is slightly ajar.";
         }
 
         private void ResetRoomAfterTutorial()
         {
-            Collections.VerifyRoom("Master Bedroom").EncounterChance = 0.6;
-            Collections.VerifyRoom("Master Bedroom").Description = "You return to the Master Bedroom. Perhaps, you missed something before. Better safe than sorry. Couldn't hurt to check under the BED, through the DRESSER, or in the CLOSET.";
+            CollectionsHandler.CheckRoom(Names.MasterBedroom).EncounterChance = 0.6;
+            CollectionsHandler.CheckRoom(Names.MasterBedroom).Description = "You return to the Master Bedroom. Perhaps, you missed something before. Better safe than sorry. Couldn't hurt to check under the BED, through the DRESSER, or in the CLOSET.";
         }
     }
 }
