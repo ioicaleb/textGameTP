@@ -1,5 +1,6 @@
 ﻿using TPGame.Models;
 using System;
+using System.IO;
 
 namespace TPGame.Handlers
 {
@@ -20,23 +21,33 @@ namespace TPGame.Handlers
             Console.ReadKey();
             Console.Clear();
 #endif
-            if (UserInput.GetBool("Do you want a tutorial?: "))
+            try
             {
-                 new TutorialHandler().Teach();
-            }
-            else
-            {
-                DialogueHandler.PrintLine("I understand. Let's just drop you right into it.");
-                DialogueHandler.AddPause(600);
-                Console.Clear();
-                DialogueHandler.PrintLine("You hop out of your bed. You're in your master bedroom.");
-                Console.WriteLine();
-            }
+                if (UserInput.GetBool("Do you want a tutorial?: "))
+                {
+                     new TutorialHandler().Teach();
+                }
+                else
+                {
+                    DialogueHandler.PrintLine("I understand. Let's just drop you right into it.");
+                    DialogueHandler.AddPause(600);
+                    Console.Clear();
+                    DialogueHandler.PrintLine("You hop out of your bed. You're in your master bedroom.");
+                    Console.WriteLine();
+                }
 
-            while (!GameState.Current.GameOver)
+                while (!GameState.Current.GameOver)
+                {
+                    InputHandler.HandleAction(UserInput.GetAction());
+                    DialogueHandler.PrintLine("");
+                }
+            }
+            catch (EndOfStreamException)
             {
-                InputHandler.HandleAction(UserInput.GetAction());
+                // The input closed (Ctrl+D, or a script ran out of commands), so nobody can play on.
                 DialogueHandler.PrintLine("");
+                DialogueHandler.PrintLine("No more input. Thanks for playing!");
+                GameState.Current.GameOver = true;
             }
 
             Console.BackgroundColor = (ConsoleColor)defaultCBG;
@@ -82,9 +93,7 @@ namespace TPGame.Handlers
         /// </summary>
         public static void QuitGame()
         {
-            DialogueHandler.Print("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: ");
-            string quit = Console.ReadLine();
-            if (quit.Equals("y", StringComparison.CurrentCultureIgnoreCase) || quit.Equals("yes", StringComparison.CurrentCultureIgnoreCase))
+            if (UserInput.GetBool("Are you sure you want to quit the game?\nThere are no save games. You'd have to start over. Y/N: "))
             {
                 DialogueHandler.PrintLine("Bye! Thanks for playing!");
                 GameState.Current.GameOver = true;

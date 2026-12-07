@@ -83,6 +83,7 @@ namespace Tests
             InputHandler.CreateSendAction(["use", "sink"]);
             GameState.Current.InCombat = false;
             InputHandler.CreateSendAction(["move", "backyard"]);
+            GameState.Current.InCombat = false;
             InputHandler.CreateSendAction(["use", "metal detector"]);
             InputHandler.CreateSendAction(["use", "shovel"]);
             InputHandler.CreateSendAction(["use", "switch"]);
