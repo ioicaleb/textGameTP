@@ -1,0 +1,50 @@
+﻿@page "/"
+@using TPGame.Handlers
+@using TPGame.Web.IO;
+@inject IJSRuntime JS
+
+<PageTitle>Quest to the Center of a Tootsie Pop</PageTitle>
+<div class="theme-@io.ActiveTheme">
+    <pre>@io.Screen</pre>
+
+    @if (io.WaitingForInput)
+    {
+        <form @onsubmit="AddLine">
+            <input @bind="typed" @bind:event="oninput" @ref="inputBox" />
+        </form>
+    }
+</div>
+
+@code 
+{
+    private ElementReference inputBox;
+    private readonly WebIO io = new();
+    private string typed = "";
+    protected override void OnInitialized()
+    {
+        GameState.IO = io;
+        io.Changed += () => InvokeAsync(StateHasChanged);
+        _ = RunGame();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (io.WaitingForInput)
+        {
+            await inputBox.FocusAsync();
+        }
+        await JS.InvokeVoidAsync("scrollTo", 0, int.MaxValue);
+    }
+
+    public async Task RunGame()
+    {
+        await CommandHandler.StartGame();
+        io.Write("Refresh to play again!");
+    }
+
+    private void AddLine()
+    {
+        io.Submit(typed);
+        typed = "";
+    }
+}

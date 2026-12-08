@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPGameTests", "Tests\TPGame
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPGame.ConsoleApp", "TPGame.ConsoleApp\TPGame.ConsoleApp.csproj", "{76ADF3EB-C2AA-466D-94E1-EF21859066B3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPGame.Web", "TPGame.Web\TPGame.Web.csproj", "{D56AABAF-F8C1-424C-8882-898DA28E73E1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,18 @@ Global
 		{76ADF3EB-C2AA-466D-94E1-EF21859066B3}.Release|x64.Build.0 = Release|Any CPU
 		{76ADF3EB-C2AA-466D-94E1-EF21859066B3}.Release|x86.ActiveCfg = Release|Any CPU
 		{76ADF3EB-C2AA-466D-94E1-EF21859066B3}.Release|x86.Build.0 = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|x64.Build.0 = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Debug|x86.Build.0 = Debug|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|x64.ActiveCfg = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|x64.Build.0 = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|x86.ActiveCfg = Release|Any CPU
+		{D56AABAF-F8C1-424C-8882-898DA28E73E1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
